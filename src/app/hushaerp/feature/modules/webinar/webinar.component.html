@@ -1,0 +1,105 @@
+<div class="container" *ngIf="webinars">
+  <div class="space-30"></div>
+  <div class="d-flex justify-content-center text-center">
+    <img
+      [src]="cdnUrl + 'right-ellipse.svg'"
+      alt="right-ellipse"
+      class="tiny-img"
+    />
+    <h1 class="title">وبینارها</h1>
+    <img
+      [src]="cdnUrl + 'left-ellipse.svg'"
+      alt="left-ellipse"
+      class="tiny-img"
+    />
+  </div>
+  <div class="text-center text-muted subtitle">لیست وبینارها</div>
+  <div class="space-50"></div>
+  <div class="">
+    <div
+      class="mb-2 p-3 content-container"
+      *ngFor="let webinar of webinars | paginate : config"
+    >
+      <div class="d-flex h-100">
+        <div class="d-flex pb-4 pb-md-0">
+          <img
+            class="c-img m-auto"
+            [src]="webinar.image"
+            onerror="this.onerror=null;
+            this.src=cdnUrl + 'cloudDocument.svg'"
+            alt="cloud-document"
+          />
+        </div>
+        <div class="info px-3 py-1">
+          <div
+            class="text-right d-flex flex-column justify-content-between h-100"
+          >
+            <div>
+              <div class="pb-3">
+                <h5>
+                  {{ webinar.title }}
+                </h5>
+              </div>
+              <div class="pb-2">
+                <b> مدرس : </b>
+                <span class="text-secondary">
+                  {{ webinar.teacher }}
+                </span>
+              </div>
+              <div>
+                <b> زمان برگزاری : </b>
+                <span
+                  *ngIf="webinar.status == WebinarStatusEnum.Soon"
+                  class="text-secondary"
+                >
+                  {{ webinar.startDate | jalali : "dateTime" }}
+                </span>
+                <small
+                  class="rounded-pill finished text-white px-1"
+                  *ngIf="webinar.status == WebinarStatusEnum.Current"
+                >
+                  در حال برگزاری
+                </small>
+                <small
+                  class="rounded-pill bg-warning px-1"
+                  *ngIf="webinar.status == WebinarStatusEnum.Finished"
+                >
+                  به پایان رسیده
+                </small>
+              </div>
+            </div>
+            <div class="mt-auto">
+              <a [href]="webinar.link" target="blank">
+                <div
+                  class="more-button"
+                  [class]="'btn-color-' + webinar.status"
+                >
+                  <p>
+                    {{ btnTitle[webinar.status] }}
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-10 col-12 mx-auto text-right" style="margin-top: 20px">
+    <pagination-controls
+      (pageChange)="pageChange($event)"
+      [directionLinks]="true"
+      previousLabel=""
+      nextLabel=""
+    >
+    </pagination-controls>
+  </div>
+</div>
+<div *ngIf="!webinars" class="height-edit-decond w-100">
+  <div class="parent-loading">
+    <div class="loader"></div>
+    <p class="text-center mt-2">
+      {{ "modules.menu.serverNotFound" | translate }}...
+    </p>
+  </div>
+</div>

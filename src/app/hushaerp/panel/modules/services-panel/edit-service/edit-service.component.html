@@ -1,0 +1,5 @@
+<jhi-form-service *ngIf="dataInput"
+                  (submitButton)="editProduct($event)"
+                  (backButton)="goBack()"
+                  [dataServiceInput]="dataInput"
+></jhi-form-service>

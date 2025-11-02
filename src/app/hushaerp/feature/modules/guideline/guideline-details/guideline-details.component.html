@@ -1,0 +1,57 @@
+<section class="min-vh-60-custom w-100" *ngIf="guideline">
+    <div class=" container">
+        <div class="space-100"></div>
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-10 col-12 d-flex justify-content-end"
+                [ngClass]="rightDirection? 'text-left' :'text-right' ">
+                <a class="back-button" (click)="goBack()">
+                    <i class="fas " [ngClass]="rightDirection? 'fa-arrow-left ml-1' :'fa-arrow-right mr-1' "></i>
+                    {{'modules.blogCaption.back' | translate}} </a>
+            </div>
+            <div class="col-md-10 col-12" [ngClass]="rightDirection?'text-right' :'text-left' ">
+                <div class="space-50"></div>
+                <h4 class="d-inline-block  ">{{guideline.title}}</h4>
+                <div class=" bd-highlight category-cart mb-3" *ngIf="guideline.service">
+                    <i class="fas fa-calendar-alt" [ngClass]="rightDirection? 'ml-1' : 'mr-1'"></i>
+                    {{guideline.createDate | jalali}}
+                </div>
+                <p class="default-text my-3" [innerHTML]="guideline.description"></p>
+                <!-- <div class="default-text" [innerHTML]="guideline.description"></div> -->
+                <ng-container *ngFor="let doc of guideline.documents">
+                   
+                    <a [href]="doc.link" target="blank">
+                        <i class="fas fa-cloud-download-alt"></i>
+                        {{doc.title}}
+                    </a>
+                    <br>
+                </ng-container>
+                <div class="space-50"></div>
+                <div class="row img-container-details text-center d-flex justify-content-center">
+                    <div class="col-12 col-md-10 col-lg-4">
+                        <img [src]="guideline.image" width="100%" height="auto"
+                            onerror="this.onerror=null;this.src='https://husha.s3.ir-thr-at1.arvanstorage.com/NewIcons/cloudDocument.svg';"
+                            alt="هوشاارپ">
+                    </div>
+                </div>
+                <div class="my-4">
+                    <p>{{'modules.blogCaption.share' | translate}}</p>
+                    <ul class="social-media">
+                        <li><a target="_blank" href="" class="btn"> <i class="fab fa-instagram"></i> </a></li>
+                        <li><a target="_blank" href="https://www.linkedin.com/company/69051641" class="btn"><i
+                                    class="fab fa-linkedin"></i> </a></li>
+                        <li><a target="_blank" href="https://t.me/HushaERP" class="btn"><i class="fab fa-telegram"></i>
+                            </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div *ngIf="!guideline" class=" height-edit-decond w-100 ">
+    <div class="parent-loading">
+        <div class="loader"></div>
+        <p class="text-center mt-2">
+            {{'modules.menu.serverNotFound' | translate}}...
+        </p>
+    </div>
+</div>

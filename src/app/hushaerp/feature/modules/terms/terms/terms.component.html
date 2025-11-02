@@ -1,0 +1,49 @@
+
+<section class="" [ngClass]="rightDirection? 'text-right' : 'text-left'">
+
+  <div class="space-50"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-12 ">
+
+        <h2 class="default-header-blue text-center"> {{'modules.terms.title' | translate}} </h2>
+        <div class="space-30 "></div>
+        <p class="default-text">
+          {{'modules.terms.text' | translate}}
+        </p>
+      </div>
+      <div class="col-12 " >
+        <div class="space-30 "></div>
+        <ul class="ul-custom default-text ul-terms">
+          <li *ngFor="let note of termsData"
+              class=" text-base">
+            <i class="fas fa-check-circle"></i>
+            {{note}}
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            کاربر به شخصی گفته می‌شود که در سامانه ثبت‌نام کرده باشد. شایان ذکراست پس از عضویت، مسئولیت نگهداری از نام کاربری و رمزعبور، به عهده کاربر می‌باشد.
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            این سامانه متعهد می‌شود که امنیت اطلاعات ثبت‌نام کنندگان را حفظ نماید. برای جلوگیری از هرگونه دسترسی غیرمجاز و افشای اطلاعات، از همه راه‌های ممکن استفاده می‌شود. به منظور حفظ حریم شخصی کاربران کلیه اطلاعات ثبت‌شده آن‌ها در سرور امن نگهداری می‌شود
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            از آنجایی که اطلاعات این سامانه توسط ثبت‌نام‌کنندگان تکمیل می‌شود، این سامانه نسبت به صحت اطلاعات دریافتی از آنان مسئول نبوده و مسئولیت صحت اطلاعات مرتبط با ثبت‌نام کنندگان بر عهده خود آن‌هاست. همچنین این سامانه تعهدی نسبت به دقت یا کامل بودن اطلاعات و گزارشات حاصله از آن ندارد.
+          </li>
+          <li> <i class="fas fa-check-circle"></i>
+            ثبت‌نام کنندگان متعهد می‌شوند، در صورت تغییر اطلاعاتی مانند اطلاعات تماس، همکاران، و ...، در اسرع وقت نسبت به بروزرسانی اطلاعات در سایت، اقدام نمایند.
+          </li>
+          <li> <i class="fas fa-check-circle"></i>
+            ثبت‌نام کنندگان متعهد می‌شوند، در صورت تغییر اطلاعاتی مانند اطلاعات تماس، همکاران، و ...، در اسرع وقت نسبت به بروزرسانی اطلاعات در سایت، اقدام نمایند.
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="space-50"></div>
+</section>

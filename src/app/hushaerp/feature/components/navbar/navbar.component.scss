@@ -1,0 +1,143 @@
+@import "../../../../../assets/style/variables";
+#custom-navbar {
+  background: transparent !important;
+}
+.navbar-toggler-icon {
+  background-image: url("http://s3.ir-thr-at1.arvanstorage.ir/husha/images/svg/open-menu.svg");
+}
+.logo-warpper {
+  position: absolute;
+  z-index: 99;
+  top: -18px;
+}
+.logo-right {
+  left: -10px;
+}
+.logo-left {
+  right: -10px;
+}
+@media (min-width: 778px) and (max-width: 1300px) {
+}
+.shadow-custom {
+  box-shadow: 0 1px 10px rgba(151, 164, 175, 0.3);
+}
+.dropdown-animate-navbar {
+  animation: fadeInNav 500ms forwards ease-in;
+  .dropdown-item {
+    font-size: 13px;
+  }
+  @keyframes fadeInNav {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    50% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+  }
+}
+.dropdown-animate {
+  animation: fadeIn 500ms forwards ease-in;
+  opacity: 1;
+  position: relative;
+  top: 0;
+  bottom: auto;
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      top: 10px;
+    }
+    50% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 1;
+      top: 0;
+    }
+  }
+}
+.arrow-down-custom {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.arrow-left-down-custom {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+//.noClick {
+//  pointer-events: none;
+//}
+.dropdown-menu {
+  border-bottom-right-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+.dropdown-submenu {
+  position: relative;
+  z-index: 1000;
+}
+.dropdown-submenu button::after {
+  transform: rotate(-90deg);
+  position: absolute;
+  right: 6px;
+  top: 0.8em;
+}
+.dropdown-left-submenu button::after {
+  left: 6px;
+  transform: rotate(-90deg);
+  position: absolute;
+  top: 0.8em;
+}
+.dropdown-submenu {
+  &:hover {
+    .dropdown-menu {
+      display: block;
+    }
+  }
+  .dropdown-menu {
+    transition: all 0.1s;
+    min-width: 300px;
+    top: -22px;
+    right: 100%;
+    display: none;
+    z-index: 100;
+  }
+}
+.dropdown-left-submenu {
+  .dropdown-menu {
+    left: 100%;
+  }
+}
+@media (min-width: 992px) {
+  .dropdown-submenu {
+    //
+    //&:hover {
+    //  .dropdown-menu {
+    //    display: block;
+    //  }
+    //}
+  }
+  .dropdown-animate-navbar {
+    min-width: 350px;
+    .dropdown-item {
+      font-size: 15px;
+    }
+  }
+}
+@media (max-width: 992px) {
+  .dropdown-submenu {
+  }
+}
+.navbar-toggler:focus {
+  outline: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+

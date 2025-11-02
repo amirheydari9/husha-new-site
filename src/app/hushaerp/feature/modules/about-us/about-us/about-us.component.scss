@@ -1,0 +1,48 @@
+.top-gardinate {
+  width: 100%;
+  height: fit-content;
+  background: #68d9f2;
+}
+.top-topic {
+  justify-content: center;
+  text-align: center;
+}
+.top-img {
+  width: 50%;
+  max-width: 500px;
+  min-width: 200px;
+  height: auto;
+  margin-top: 50px;
+}
+.center {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+.e-card {
+  height: 290px;
+  border-radius: 25px;
+  border: 3px solid #e3e3e3;
+}
+@media only screen and (min-width: 600px) {
+  .featureCard {
+    display: flex;
+  }
+}
+.opacity {
+  opacity: 77%;
+}
+.cw-100 {
+  width: 100px;
+}
+.img-num {
+  width: 30px;
+  height: auto;
+  margin-left: 5px;
+}
+.container-support{
+  background-color: #68D9F2;
+}

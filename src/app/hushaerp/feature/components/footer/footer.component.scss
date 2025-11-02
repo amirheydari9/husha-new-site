@@ -1,0 +1,160 @@
+@import "../../../../../assets/style/variables";
+.footer {
+  border: none !important;
+}
+.up-background {
+  width: 100%;
+  height: 520px;
+  background-image: url("http://s3.ir-thr-at1.arvanstorage.com/husha/images/png/tehran-vector.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.footer-title {
+  color: #004261;
+}
+
+.footer-menu {
+  color: rgba(#000, 0.7);
+  font-size: 14px;
+  z-index: 200;
+  i {
+    color: $yellow;
+    margin-left: 5px;
+  }
+}
+
+.down-text {
+  background-color: #004261;
+}
+
+.title-one {
+  color: #ffffff;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.text-one {
+  color: rgba(#fff, 0.6);
+  font-size: 13px;
+}
+
+.ul-footer {
+  li {
+    color: rgba(#fff, 0.7);
+    font-size: 13px;
+    a {
+      color: inherit;
+    }
+  }
+}
+
+.social-media {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  .btn-img {
+    padding: 0;
+  }
+  li {
+    display: inline-block;
+    transition: all 0.5s;
+    + li {
+      margin-right: 7px;
+    }
+    a {
+      background: #ffffff;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      line-height: 50px;
+      text-align: center;
+      color: $button-color;
+      i {
+        font-size: 25px;
+        //color: $button-color;
+      }
+    }
+
+    &:hover {
+      a {
+        background: $button-color;
+        color: #ffffff;
+        img {
+          filter: brightness(0) invert(1);
+        }
+      }
+    }
+  }
+}
+
+.copy-right {
+  p {
+    color: #b1b1b1;
+    font-size: 12px;
+  }
+
+  .english {
+    direction: ltr;
+    font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+}
+.namad {
+  //width: 100%;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(#fff, 0.2);
+  overflow: hidden;
+  img {
+    width: 100%;
+  }
+  + .namad {
+    margin-right: 10px;
+  }
+}
+
+.double-namad {
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(#fff, 0.2);
+  overflow: hidden;
+  width: 100px;
+  //height: 150px;
+  img {
+    width: 100%;
+    //height: 100%;
+  }
+}
+
+@media (max-width: 992px) {
+  .namad {
+    width: 60px;
+    img {
+      width: 100%;
+    }
+    + .namad {
+      margin-right: 5px;
+    }
+  }
+
+  .double-namad {
+    width: 60px;
+    //height: 100px;
+    img {
+      width: 100%;
+      //height: 100%;
+    }
+  }
+
+  .up-background {
+    height: 250px;
+  }
+  .copy-right {
+    p {
+      font-size: 10px;
+    }
+  }
+}
+.fa-book-open {
+  color: inherit !important;
+}

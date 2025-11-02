@@ -1,0 +1,92 @@
+[
+    {
+        "name": "علی عبداللهی ازگمی",
+        "work": "تحلیل گر  و مدیر پروژه",
+        "image": "ali_abdolahi.jpg"
+    },
+    {
+        "name": "دکتر محمد عبداللهی ازگمی",
+        "work": " استاد دانشگاه و مشاور ارشد امنیتی و زیر ساخت",
+        "image": "mohammad_abdolahi.jpg"
+    },
+    {
+        "name": "محمدحسین عبداللهی ازگمی",
+        "work": "مدیریت پروزه",
+        "image": "mh_abdollahi_azgomi.jpg"
+    },
+    {
+        "name": "جمال برزگر",
+        "work": "تحلیل گر ارشد",
+        "image": "barzegar.jpg"
+    },
+    {
+        "name": "دکتر اسماعیل صادقی ",
+        "work": "معمار و cto",
+        "image": "esmael_sadeqi.jpg"
+    },
+    {
+        "name": "فهیمه  گلزاری",
+        "work": "توسعه دهنده ارشد جاوا",
+        "image": "fahimeh-golzari.jpg"
+    },
+    {
+        "name": "امیرحسین حسینی",
+        "work": "توسعه دهنده ارشد انگولار",
+        "image": "amir-hossein-hosseini.jpg"
+    },
+    {
+        "name": "عارف نوظهور حکم آبادی",
+        "work": "توسعه دهنده ارشد جاوا",
+        "image": "aref_nozohoor.jpg"
+    },
+    {
+        "name": "حکیمه شیخ علیشاهی",
+        "work": "توسعه دهنده ارشد انگولار",
+        "image": "alishahi.jpg"
+    },
+    {
+        "name": "طاها سرهنگی",
+        "work": "شبکه و  فنی",
+        "image": "taha_sarhanghi.jpg"
+    },
+    {
+        "name": "ایما بربند",
+        "work": "مشاور نرم افزار",
+        "image": "ima_barband.jpg"
+    },
+    {
+        "name": "رسول عشیری لیوسی",
+        "work": "تحلیلگر ارشد مالی و بلاکچین",
+        "image": "rasul_ashiri.jpg"
+    },	
+    {
+        "name": "مهدی ساعی",
+        "work": "توسعه دهنده ارشد جاوا",
+        "image": "mehdi_saee.jpg"
+    },
+    {
+        "name": "سینا زارعی",
+        "work": " توسعه دهنده جاوا و انگولار",
+        "image": "sina_zare.jpg"
+    },
+    {
+        "name": "امیررضا نائیجیان",
+        "work": "گرافیست و UI/UX",
+        "image": "amirreza_naeijian.jpg"
+    },
+    {
+        "name": "سمیه بهروز کام",
+        "work": "UI/UX",
+        "image": "somaie_behroozkam.jpg"
+    },
+    {
+        "name": "مریم نظری",
+        "work": " تست و تحقیق",
+        "image": "maryam_nazari.jpg"
+    },
+    {
+        "name": "مارال سید قاسمی",
+        "work": "توسعه دهنده انگولار و UI/UX",
+        "image": "maral_ghasemi.jpg"
+    }
+]

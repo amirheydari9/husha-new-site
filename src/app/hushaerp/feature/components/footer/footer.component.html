@@ -1,0 +1,334 @@
+<div class="space-50"></div>
+<footer class="footer">
+  <div class="container text-up d-block d-lg-none">
+    <div class="space-50"></div>
+    <div class="row">
+      <div
+        class="col-md-6 footer-menu"
+        [ngClass]="rightDir ? 'text-right' : 'text-left'"
+      >
+        <h5 class="footer-title d-block mb-4">
+          {{ "modules.footer.topic" | translate }}
+        </h5>
+        <p class="footer-menu font-size">
+          {{ "modules.footer.hushaDescription" | translate }}
+        </p>
+      </div>
+
+      <div class="col-md-6" [ngClass]="rightDir ? 'text-right' : 'text-left'">
+        <h5 class="footer-title d-block mb-4">
+          {{ "modules.footer.contactCaption" | translate }}
+        </h5>
+
+        <ul class="ul-custom">
+          <li class="footer-menu">
+            <i class="fas fa-envelope" [class.mr-1]="!rightDir"></i>
+            {{ "modules.footer.emailCaption" | translate }}
+            {{ "modules.footer.email" | translate }}
+          </li>
+          <li class="footer-menu">
+            <i class="fas fa-headset" [class.mr-1]="!rightDir"></i>
+            {{ "modules.footer.phoneCaption" | translate }}
+            {{ "modules.footer.phone" | translate }}
+          </li>
+          <li class="footer-menu">
+            <i class="fas fa-map-marker-alt" [class.mr-1]="!rightDir"></i>
+            {{ "modules.footer.addressCaption" | translate }}
+            {{ "modules.footer.address" | translate }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="up-background">
+    <div class="container text-up d-none d-lg-block">
+      <div class="row">
+        <div
+          class="col-md-5 footer-menu"
+          [ngClass]="rightDir ? 'text-right' : 'text-left'"
+        >
+          <h5 class="footer-title d-block mb-4">
+            {{ "modules.footer.topic" | translate }}
+          </h5>
+          <p class="footer-menu font-size">
+            {{ "modules.footer.hushaDescription" | translate }}
+          </p>
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-5" [ngClass]="rightDir ? 'text-right' : 'text-left'">
+          <h5 class="footer-title d-block mb-4">
+            {{ "modules.footer.contactCaption" | translate }}
+          </h5>
+
+          <ul class="ul-custom">
+            <li class="footer-menu">
+              <i class="fas fa-envelope" [class.mr-1]="!rightDir"></i>
+              {{ "modules.footer.emailCaption" | translate }}
+              {{ "modules.footer.email" | translate }}
+            </li>
+            <li class="footer-menu">
+              <i class="fas fa-headset" [class.mr-1]="!rightDir"></i>
+              {{ "modules.footer.phoneCaption" | translate }}
+              {{ "modules.footer.phone" | translate }}
+            </li>
+            <li class="footer-menu">
+              <i class="fas fa-map-marker-alt" [class.mr-1]="!rightDir"></i>
+              {{ "modules.footer.addressCaption" | translate }}
+              {{ "modules.footer.address" | translate }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="down-text">
+    <div class="space-30"></div>
+    <div class="container">
+      <div class="row">
+        <div
+          class="col-12 col-md-6 col-lg-3"
+          [ngClass]="rightDir ? 'text-right' : 'text-left'"
+        >
+          <div class="p-2">
+            <h4 class="title-one">
+              {{ "modules.footer.titleOne" | translate }}
+            </h4>
+            <p class="text-one">{{ "modules.footer.newsText" | translate }}</p>
+            <button class="btn btn-default btn-hover btn-block">
+              {{ "modules.footer.button" | translate }}
+            </button>
+          </div>
+          <div class="space-30"></div>
+        </div>
+
+        <div
+          class="col-12 col-md-6 col-lg-3"
+          [ngClass]="rightDir ? 'text-right' : 'text-left'"
+        >
+          <div class="p-2">
+            <h4 class="title-one">
+              {{ "modules.footer.titleTwo" | translate }}
+            </h4>
+            <ul class="ul-custom ul-footer">
+              <li>
+                <a href="http://daneshvaransarmad.co.ir" target="_blank">
+                  {{ "modules.footer.link1" | translate }}</a
+                >
+              </li>
+              <li>
+                <a href="http://hushasoft.ir" target="_blank">
+                  {{ "modules.footer.link2" | translate }}</a
+                >
+              </li>
+              <li>
+                <a href="http://zihesabi.com" target="_blank">
+                  {{ "modules.footer.link3" | translate }}</a
+                >
+              </li>
+              <li>
+                <a href="http://bazarcheketab.ir" target="_blank">
+                  {{ "modules.footer.link4" | translate }}</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="space-30"></div>
+        </div>
+
+        <div
+          class="col-12 col-md-6 col-lg-3"
+          [ngClass]="rightDir ? 'text-right' : 'text-left'"
+        >
+          <div class="p-2">
+            <h4 class="title-one">
+              {{ "modules.footer.titleThree" | translate }}
+            </h4>
+            <ul class="ul-custom ul-footer">
+              <li>
+                {{ "modules.footer.JobOfferText" | translate }}
+              </li>
+              <li>
+                <a (click)="cooperaion(1)">
+                  {{ "modules.footer.JobOffer1" | translate }}
+                </a>
+              </li>
+              <li>
+                <a (click)="cooperaion(2)">
+                  {{ "modules.footer.JobOffer2" | translate }}
+                </a>
+              </li>
+              <li>
+                <a (click)="cooperaion(3)">
+                  {{ "modules.footer.JobOffer3" | translate }}
+                </a>
+              </li>
+              <li>
+                <a (click)="cooperaion(4)"
+                  >{{ "modules.footer.JobOffer4" | translate }}
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="space-30"></div>
+        </div>
+
+        <div
+          class="col-12 col-md-6 col-lg-3"
+          [ngClass]="rightDir ? 'text-right' : 'text-left'"
+        >
+          <div class="p-2">
+            <h4 class="title-one">
+              {{ "modules.footer.titleFour" | translate }}
+            </h4>
+            <ul class="ul-custom ul-footer">
+              <li>
+                <a (click)="service(1)">
+                  {{ "modules.footer.cloudWay1" | translate }}</a
+                >
+              </li>
+              <li>
+                <a (click)="service(2)">
+                  {{ "modules.footer.cloudWay2" | translate }}</a
+                >
+              </li>
+              <li>
+                <a (click)="service(5)">
+                  {{ "modules.footer.cloudWay3" | translate }}</a
+                >
+              </li>
+              <li>
+                <a (click)="service(3)">
+                  {{ "modules.footer.cloudWay4" | translate }}</a
+                >
+              </li>
+              <li>
+                <a (click)="service(4)">
+                  {{ "modules.footer.cloudWay5" | translate }}</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="space-30"></div>
+        </div>
+      </div>
+
+      <div class="row my-3">
+        <div class="col-md-6">
+          <div class="d-flex flex-wrap flex-row">
+            <div class="namad">
+              <a
+                download
+                href="http://www.hushasoft.ir/dn/mojavezha/husha-mojavez04.pdf"
+                target="_blank"
+              >
+                <img [src]="imageCdnUrl + 'parvane.png'" alt="" />
+              </a>
+            </div>
+            <div class="namad">
+              <a
+                download
+                href="http://www.hushasoft.ir/dn/mojavezha/husha-mojavez02.pdf"
+                target="_blank"
+              >
+                <img [src]="imageCdnUrl + 'parvane2.png'" alt="" />
+              </a>
+            </div>
+            <div class="namad">
+              <a
+                download
+                href="http://www.hushasoft.ir/dn/mojavezha/husha-mojavez03.pdf"
+                target="_blank"
+              >
+                <img [src]="imageCdnUrl + 'parvane3.png'" alt="" />
+              </a>
+            </div>
+            <div class="namad">
+              <a
+                download
+                href="http://www.hushasoft.ir/dn/mojavezha/husha-mojavez01.pdf"
+                target="_blank"
+              >
+                <img [src]="imageCdnUrl + 'parvane4.png'" alt="" />
+              </a>
+            </div>
+          </div>
+          <div class="space-10 d-block d-md-none"></div>
+        </div>
+
+        <div class="col-md-6 text-left">
+          <div class="d-flex flex-wrap flex-row-reverse">
+            <div class="double-namad">
+              <img
+                id="nbqergvjapfuwlaojxlzjxlz"
+                style="cursor: pointer"
+                onclick='window.open("https://logo.samandehi.ir/Verify.aspx?id=235411&p=uiwkxlaodshwaodsrfthrfth", "Popup","toolbar=no, scrollbars=no, location=no, statusbar=no, menubar=no, resizable=0, width=450, height=630, top=30")'
+                alt="logo-samandehi"
+                src="https://logo.samandehi.ir/logo.aspx?id=235411&p=odrfqftiujynshwlnbpdnbpd"
+              />
+            </div>
+            <div class="double-namad">
+              <a
+                referrerpolicy="origin"
+                target="_blank"
+                href="https://trustseal.enamad.ir/?id=207581&amp;Code=MHjxbL4QGg04PvqCoT3I"
+                ><img
+                  referrerpolicy="origin"
+                  src="https://Trustseal.eNamad.ir/logo.aspx?id=207581&amp;Code=MHjxbL4QGg04PvqCoT3I"
+                  alt=""
+                  style="cursor: pointer"
+                  id="MHjxbL4QGg04PvqCoT3I"
+              /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div
+          class="col-lg-4 col-md-6 my-auto order-md-2"
+          [ngClass]="rightDir ? 'text-left' : 'text-right'"
+        >
+          <ul class="social-media">
+            <li>
+              <a
+                target="_blank"
+                href="https://what.sapp.ir/hushaerp"
+                class="btn btn-img"
+                ><img [width]="30" src="assets/img/sorosh.png" alt="" />
+              </a>
+            </li>
+            <li>
+              <a target="_blank" href="" class="btn"
+                ><i class="fab fa-instagram"></i>
+              </a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                href="https://www.linkedin.com/company/69051641"
+                class="btn"
+                ><i class="fab fa-linkedin"></i>
+              </a>
+            </li>
+            <li>
+              <a target="_blank" href="https://t.me/HushaERP" class="btn"
+                ><i class="fab fa-telegram"></i>
+              </a>
+            </li>
+          </ul>
+          <div class="space-30"></div>
+        </div>
+        <div class="col-lg-8 col-md-6 text-right copy-right my-auto order-md-1">
+          <p class="mb-2">
+            تمامی حقوق مالکیت معنوی این وب سایت برای شرکت دانشوران سرمد محفوظ
+            است.
+          </p>
+          <hr class="border-light" />
+          <p class="english text-left">
+            ©copyright 2023 Daneshvaran sarmad.All rights reserved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

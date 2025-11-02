@@ -1,0 +1,66 @@
+<div class="p-2 border mt-1">
+    <form [formGroup]="formGroup">
+        <div class="form-group">
+            <label> فایل </label>
+            <input type="file" class="form-control" placeholder="فایل را انتخاب کنید" accept="image/*"
+                formControlName="data" (change)="handleInputChange($event)">
+            <small *ngIf="data.hasError('required') && data.touched" class="form-text text-danger"> پر کردن فیلد
+                اجباری می باشد.</small>
+        </div>
+        <!-- start doc title -->
+        <div class="form-group">
+            <label>عنوان فایل</label>
+            <input type="text" class="form-control" formControlName="title" aria-describedby="emailHelp">
+            <small *ngIf="title.hasError('required') && title.touched" class="form-text text-danger"> پر کردن فیلد
+                اجباری می باشد.</small>
+            <small *ngIf="title.hasError('maxlength') && title.touched" class="form-text text-danger"> متن
+                نباید بیشتر از ۲۵۰ حروف باشد</small>
+        </div>
+        <!-- end doc title -->
+        <!-- start doc priority -->
+        <div class="form-group">
+            <label>ترتیب نمایش</label>
+            <input type="number" class="form-control" formControlName="priority" aria-describedby="emailHelp">
+            <small *ngIf="priority.hasError('required') && priority.touched" class="form-text text-danger"> پر کردن فیلد
+                اجباری می باشد.</small>
+        </div>
+        <div>
+            <button (click)="addToList()" class="btn btn-primary mt-1 mr-0  mr-md-2 mb-2 mb-md-0">
+                افزودن به لیست
+            </button>
+        </div>
+        <!-- end doc priority -->
+    </form>
+    <div class="table-responsive">
+        <table class="table">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col">شماره </th>
+                    <th scope="col"> ترتیب</th>
+                    <th scope="col"> عنوان</th>
+                    <th scope="col"> لینک</th>
+                    <th scope="col"> عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let document of documents;let i=index">
+                    <th scope="row">{{i+1}}</th>
+                    <td>{{document.priority}}</td>
+                    <td>{{document.title}}</td>
+                    <td><a [href]="document.link" target="blank">{{document.link}}</a></td>
+                    <td class="d-flex flex-row">
+                        <button (click)="edit(i)" class="btn btn-warning mr-0  mr-md-2 mb-2 mb-md-0"> تغییر
+                        </button>
+                        <button (click)="delete(i)" class="mx-1 btn btn-danger mr-0  mr-md-2 mb-2 mb-md-0"> حذف
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="documents?.length" class="text-center">
+        <button (click)="deleteAll()" class="btn btn-danger mr-0  mr-md-2 mb-2 mb-md-0">
+            حذف همه فایل ها
+        </button>
+    </div>
+</div>

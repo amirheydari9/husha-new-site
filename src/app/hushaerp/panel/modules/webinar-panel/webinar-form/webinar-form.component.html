@@ -1,0 +1,118 @@
+<div class="row" style="direction: rtl;">
+    <div class="col-10 text-left">
+        <a (click)="goBack()" class="back"> برگشت <i class="fas fa-long-arrow-alt-left"></i></a>
+    </div>
+    <div class="col-md-8 mx-auto p-2 p-md-4 bg-light rounded">
+        <form [formGroup]="formGroup" (ngSubmit)="submit()">
+            <!-- start title -->
+            <div class="form-group">
+                <label> عنوان وبینار </label>
+                <input type="text" class="form-control" formControlName="title" aria-describedby="emailHelp">
+                <small *ngIf="title.hasError('required') && title.touched" class="form-text text-danger"> پر
+                    کردن فیلد
+                    اجباری می باشد.</small>
+                <small *ngIf="title.hasError('maxlength') && title.touched" class="form-text text-danger"> متن
+                    نباید بیشتر از ۲۵۰ حروف باشد</small>
+            </div>
+            <!-- end title -->
+            <!-- start teacher -->
+            <div class="form-group">
+                <label> مدرس </label>
+                <input type="text" class="form-control" formControlName="teacher" aria-describedby="emailHelp">
+                <small *ngIf="teacher.hasError('required') && teacher.touched" class="form-text text-danger"> پر
+                    کردن فیلد
+                    اجباری می باشد.</small>
+                <small *ngIf="teacher.hasError('maxlength') && teacher.touched" class="form-text text-danger"> متن
+                    نباید بیشتر از ۲۵۰ حروف باشد</small>
+            </div>
+            <!-- start teacher -->
+            <!-- start description -->
+            <div class="form-group">
+                <label> توضیحات </label>
+                <ckeditor [config]="ckeConfig" class="cke_rtl " formControlName="description" data="<p>توضیحات</p>">
+                </ckeditor>
+                <small *ngIf="description.hasError('required') && description.touched" class="form-text text-danger">
+                    پر کردن
+                    فیلد اجباری می باشد.</small>
+            </div>
+            <!-- end description -->
+            <!-- start image -->
+            <div class="form-group">
+                <label> تصویر </label>
+                <input type="file" class="form-control" placeholder="تصویر را انتخاب کنید" accept="image/*"
+                    (change)="handleInputChange($event)">
+                <small class="text-success" *ngIf="imageSrc?.length"> تصویر انتخاب شده است</small>
+            </div>
+            <!-- end image -->
+            <!-- start link -->
+            <div class="form-group">
+                <label>لینک </label>
+                <input type="text" class="form-control" formControlName="link" aria-describedby="emailHelp">
+                <small *ngIf="link.hasError('required') && link.touched" class="form-text text-danger"> پر
+                    کردن فیلد
+                    اجباری می باشد.</small>
+                <small *ngIf="link.hasError('maxlength') && link.touched" class="form-text text-danger"> متن
+                    نباید بیشتر از ۲۵۰ حروف باشد</small>
+            </div>
+            <!-- end link -->
+            <!-- start mediaLink -->
+            <div class="form-group">
+                <label> مدیا لینک </label>
+                <input type="text" class="form-control" formControlName="mediaLink" aria-describedby="emailHelp">
+                <small *ngIf="mediaLink.hasError('required') && mediaLink.touched" class="form-text text-danger"> پر
+                    کردن فیلد
+                    اجباری می باشد.</small>
+                <small *ngIf="mediaLink.hasError('maxlength') && mediaLink.touched" class="form-text text-danger"> متن
+                    نباید بیشتر از ۲۵۰ حروف باشد</small>
+            </div>
+            <!-- end mediaLink -->
+            <!-- start serviceId-->
+            <div class="form-group">
+                <label> سرویس مربوطه </label>
+                <ng-select [items]="serviceData" [virtualScroll]="true" bindLabel="title" bindValue="id"
+                    placeholder="سرویس مربوطه را انتخاب کنید " formControlName="serviceId">
+                </ng-select>
+                <small *ngIf="serviceId.hasError('required') && serviceId.touched" class="form-text text-danger">
+                    پر کردن فیلد اجباری می باشد.</small>
+            </div>
+            <!-- end serviceId -->
+            <!-- start startDate-->
+            <div class="form-group">
+                <label> تاریخ شروع </label>
+                <input type="text" class="form-control rtl" [(ngModel)]="startDate_" [ngModelOptions]="{standalone: true}"
+                    [dpDayPicker]="solardateConfig" theme="dp-material" [minLength]="10" [maxLength]="10" mode="daytime"
+                    (onChange)="onDateChanged($event,'startDate')" />
+                <small *ngIf="startDate.hasError('required') && startDate.touched" class="form-text text-danger"> پر
+                    کردن
+                    فیلد اجباری می باشد.</small>
+            </div>
+            <!-- end startDate-->
+            <!-- start endDate-->
+            <div class="form-group">
+                <label> تاریخ پایان </label>
+                <input type="text" class="form-control rtl" [(ngModel)]="endDate_" [ngModelOptions]="{standalone: true}"
+                    [dpDayPicker]="solardateConfig" theme="dp-material" [minLength]="10" [maxLength]="10" mode="daytime"
+                    (onChange)="onDateChanged($event,'endDate')" />
+                <small *ngIf="endDate.hasError('required') && endDate.touched" class="form-text text-danger"> پر
+                    کردن
+                    فیلد اجباری می باشد.</small>
+            </div>
+            <!-- end endDate-->
+            <!-- start status -->
+            <div class="form-group">
+                <label> وضعیت </label>
+                <select class="form-control" formControlName="status">
+                    <ng-container *ngFor="let item of statusData">
+                        <option [value]="item.value">{{item.title}}</option>
+                    </ng-container>
+                </select>
+                <small *ngIf="status.hasError('required') && status.touched" class="form-text text-danger"> پر
+                    کردن
+                    فیلد اجباری می باشد.</small>
+            </div>
+            <!-- end status -->
+            <button type="submit" [disabled]="formGroup.invalid" [class.disabled]="formGroup.invalid"
+                class="btn btn-primary px-3-custom mt-1"> ثبت </button>
+        </form>
+    </div>
+</div>

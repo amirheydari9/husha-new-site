@@ -1,0 +1,267 @@
+<section class="container-fluid home-section">
+  <div class="row d-flex justify-content-center">
+    <div class="col-md-7 text-center">
+      <div class="space-50"></div>
+      <div class="space-10"></div>
+      <h2 class="header-custom">{{ "modules.home.header" | translate }}</h2>
+      <div class="space-30 d-none d-md-block"></div>
+      <div class="space-10 d-md-none d-block"></div>
+      <h3 class="title-custom px-2">{{ "modules.home.title" | translate }}</h3>
+      <div class="col-md-10 mx-auto">
+        <div class="space-30 d-none d-md-block"></div>
+        <div class="space-10"></div>
+        <swiper [config]="configAdverb">
+          <div class="swiper-wrapper swiper-adverb-height">
+            <div
+              class="swiper-slide adverb-style"
+              *ngFor="let adverb of adverbCards"
+            >
+              {{ adverb.title }}
+            </div>
+          </div>
+        </swiper>
+        <div class="space-100 d-none d-md-block"></div>
+        <div class="d-flex justify-content-center">
+          <div
+            style="
+              background: rgba(255, 255, 255, 0.4);
+              padding: 8px;
+              border-radius: 10px;
+            "
+          >
+            <a class="video-button" (click)="playVideo()">
+              <img [src]="cdnUrl + 'play-circle.svg'" alt="play-circle" />
+              <span
+                class="media-body my-auto font-size-edit"
+                style="color: white; font-size: 20px"
+              >
+                {{ "modules.home.playVideo" | translate }}
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="space-50 d-none d-md-block"></div>
+        <div class="space-30 d-md-none d-block"></div>
+      </div>
+    </div>
+  </div>
+  <div
+    (click)="scrollto()"
+    style="height: fit-content; width: 100%; text-align: center"
+  >
+    <img
+      [src]="cdnUrl + 'mouse-scroll.svg'"
+      alt="mouse-scroll-icon"
+      style="width: 28px; cursor: pointer"
+    />
+  </div>
+</section>
+<section class="about text-center" id="about">
+  <div class="cloud">
+    <img [src]="cdnUrl + 'cloud-blue.svg'" alt="" />
+  </div>
+  <div class="cloud-top">
+    <img [src]="cdnUrl + 'cloud-blue.svg'" alt="" />
+  </div>
+  <div class="container z-index-100">
+    <div class="space-100 d-none d-md-block"></div>
+    <div class="space-50 d-block d-md-none"></div>
+    <span
+      class="label btn px-3-custom"
+      data-aos="fade-up"
+      data-aos-duration="2000"
+    >
+      {{ "modules.home.aboutUsTitle" | translate }}
+    </span>
+    <p
+      class="text-about px-md-5 my-5"
+      data-aos="fade-up"
+      data-aos-duration="2000"
+    >
+      {{ "modules.home.aboutUsDescription" | translate }}
+    </p>
+    <div class="space-50"></div>
+    <div class="row" style="justify-content: center">
+      <div
+        class="about-card ml-md-1 mb-1 mx-1"
+        *ngFor="let about of abouts"
+        data-aos="fade-up"
+        data-aos-duration="2000"
+      >
+        <div>
+          <img [src]="cdnUrl + about.icon" alt="about-icon" />
+        </div>
+        <div class="about-details">
+          <h3 class="about-title my-4">
+            {{ about.title }}
+          </h3>
+          <p class="about-description">{{ about.description }}</p>
+        </div>
+        <div class="space-50 d-block d-md-none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section *ngIf="dataProducts">
+  <div
+    class="container text-center"
+    data-aos="fade-up"
+    data-aos-duration="3000"
+  >
+    <div class="space-100"></div>
+    <span class="label btn px-3-custom">
+      {{ "modules.home.serviceTitle" | translate }}
+    </span>
+    <div class="space-100"></div>
+    <swiper [config]="config">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide" *ngFor="let product of dataProducts">
+          <div class="space-50"></div>
+          <div class="home-cart cursor-pointer" (click)="open(product.id)">
+            <div class="img-container">
+              <img [src]="product.logo" alt="hushaerp" />
+            </div>
+            <div
+              class="text-container p-3"
+              [ngClass]="rightDir ? 'text-right' : 'text-left'"
+            >
+              <h2
+                class="name-card my-3"
+                style="
+                  width: 100%;
+                  white-space: nowrap;
+                  text-align: center;
+                  text-overflow: ellipsis;
+                  overflow: hidden;
+                "
+              >
+                {{ product.title }}
+              </h2>
+            </div>
+            <div class="text-center mb-3 px-2-custom">
+              <button class="product-border">
+                {{ "modules.home.swiperButton" | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="space-100"></div>
+    </swiper>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <div class="space-100"></div>
+    <div class="row">
+      <div class="col-12 col-lg-6" data-aos="fade-up" data-aos-duration="3000">
+        <div class="img-container-custom-second">
+          <img width="100%" height="auto" [src]="cdnUrl + 'hushaDesc.svg'" alt="description" />
+        </div>
+      </div>
+      <div
+        class="col-12 col-lg-6 my-auto"
+        data-aos="fade-down"
+        data-aos-duration="3000"
+      >
+        <div [ngClass]="rightDir ? 'text-right' : 'text-left'">
+          <h2 class="default-header d-block my-4">
+            {{ "modules.home.hushaTitle" | translate }}
+          </h2>
+          <p class="default-text">
+            {{ "modules.home.hushaDescription" | translate }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section
+  *ngIf="dataBlogs"
+  class="container text-center"
+  data-aos="fade-up"
+  data-aos-duration="3000"
+>
+  <div class="space-100"></div>
+  <span class="label btn px-3-custom">
+    {{ "modules.home.blogTitle" | translate }}
+  </span>
+  <swiper [config]="configNews">
+    <div class="swiper-wrapper">
+      <div
+        class="swiper-slide"
+        *ngFor="let blog of dataBlogs"
+        style="min-height: 410px; min-width: 265px"
+      >
+        <div class="space-100"></div>
+        <div
+          class="blog-cart"
+          [ngClass]="rightDir ? 'text-right' : 'text-left'"
+        >
+          <div
+            style="
+              border-radius: 25px;
+              position: absolute;
+              bottom: 0;
+              left: 0;
+              width: 100%;
+              height: 60%;
+              background: linear-gradient(
+                180deg,
+                rgba(196, 196, 196, 0) 14.92%,
+                rgba(19, 183, 253, 0.7) 70.52%
+              );
+            "
+          ></div>
+          <div class="img-blog-container" style="border-radius: 25px">
+            <img [src]="blog.image" alt="blog" />
+          </div>
+          <div class="blog-text-container">
+            <h2 class="blog-title">{{ blog.title }}</h2>
+            <p class="blog-description mx-1">
+              {{ blog.summary | slice : 0 : 150 }}...
+            </p>
+            <div style="width: 100%; display: flex">
+              <div
+                class="bd-highlight category-cart d-flex flex-row"
+                *ngIf="blog.service"
+                style="color: white"
+              >
+                <i
+                  class="fas fa-calendar-alt mx-1"
+                  [ngClass]="rightDir ? 'ml-1' : 'mr-1'"
+                ></i>
+                {{ blog.createDate | jalali }}
+              </div>
+              <div
+                class="bd-highlight category-cart"
+                *ngIf="blog.service"
+                style="color: white; margin: 0 10px"
+              >
+                <i
+                  class="fas fa-tags"
+                  [ngClass]="rightDir ? 'ml-1' : 'mr-1'"
+                ></i>
+                {{ blog.service.title }}
+              </div>
+            </div>
+            <div
+              style="
+                width: 100%;
+                justify-content: center;
+                color: white;
+                cursor: pointer;
+              "
+            >
+              <div (click)="goToBlog(blog.id)" class="blog-button">
+                {{ "modules.home.blogButton" | translate }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="space-100"></div>
+    <!-- Add Pagination -->
+  </swiper>
+</section>

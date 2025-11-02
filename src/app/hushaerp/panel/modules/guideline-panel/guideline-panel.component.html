@@ -1,0 +1,59 @@
+<div style="direction: rtl;">
+    <h4> راهنماها و مستندات</h4>
+    <div class="space-30"></div>
+    <button class="btn btn-primary btn-default btn-hover btn-lg" routerLink="/panel/guideline/action"> اضافه کردن
+    </button>
+    <div class="space-30"></div>
+    <div class="table-responsive">
+        <table class="table">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col">شماره </th>
+                    <th scope="col"> عنوان</th>
+                    <th scope="col"> توضیحات </th>
+                    <!--            <th scope="col"> کلمات کلیدی </th>-->
+                    <th scope="col"> تاریخ انتشار </th>
+                    <!--            <th scope="col"> تاریخ تغییر </th>-->
+                    <!--            <th scope="col"> وضعیت </th>-->
+                    <th scope="col"> تصویر </th>
+                    <!--            <th scope="col"> نویسنده </th>-->
+                    <th scope="col"> سرویس مربوطه </th>
+                    <th scope="col"> وضعیت</th>
+                    <th scope="col"> عملیات
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let guideline of guidelines | paginate:  config">
+                    <th scope="row">{{guideline.id}}</th>
+                    <td>{{guideline.title}}</td>
+                    <td>{{guideline.description | slice:0 : 10}}...</td>
+                    <!--            <td>{{service.keyWords}}</td>-->
+                    <td>{{guideline.createDate | jalali}}</td>
+                    <!--            <td>{{service.lastModify | persianDate}}</td>-->
+                    <!--            <td>{{service.status}}</td>-->
+                    <td>
+                        <img style="width: 50px" [src]="guideline.image">
+                    </td>
+                    <!--            <td>{{service.creator.lastName}}</td>-->
+                    <td>
+                        <span> {{guideline.service.title}}</span>
+                    </td>
+                    <td>{{getStatus(guideline.status)}}</td>
+                    <td class="d-flex flex-row">
+                        <!--      <button class="btn btn-info mb-2 mr-md-2 mb-md-0">نمایش</button>-->
+                        <button (click)="edit(guideline.id)" class="mx-1 btn btn-warning mr-0 mr-md-2 mb-2 mb-md-0">
+                            تغییر
+                        </button>
+                        <button (click)="delete(guideline.id)" class="btn btn-danger mr-0  mr-md-2 mb-2 mb-md-0"> حذف
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-lg-10 col-12 mx-auto">
+        <pagination-controls (pageChange)="pageChange($event)" [directionLinks]="true" previousLabel="" nextLabel="">
+        </pagination-controls>
+    </div>
+</div>

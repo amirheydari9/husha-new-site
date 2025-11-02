@@ -1,0 +1,105 @@
+<div class="container">
+  <div class="row">
+    <div class="space-50"></div>
+    <div
+      class="col-lg-10 col-12 mx-auto"
+      [ngClass]="rightDirection ? 'text-right' : 'text-left'"
+    >
+      <div class="d-flex justify-content-center text-center">
+        <img
+          src="assets/svg/right-ellipse.svg"
+          alt="right-ellipse"
+          class="tiny-img"
+        />
+        <h1 class="title">{{ "modules.questions.title" | translate }}</h1>
+        <img
+          src="assets/svg/left-ellipse.svg"
+          alt="right-ellipse"
+          class="tiny-img"
+        />
+      </div>
+      <p class="text">{{ "modules.questions.text" | translate }}</p>
+      <div class="col-lg-7 col-md-10 col-12 my-5 mx-auto">
+        <div class="form-group has-search container-input">
+          <input
+            type="text"
+            class="form-control input"
+            placeholder="جست و جوی مطلب"
+            (keypress)="keypress($event)"
+            [(ngModel)]="search"
+          />
+          <span
+            class="fa fa-search form-control-feedback"
+            (click)="searchEvent()"
+          ></span>
+        </div>
+      </div>
+      <div
+        class="border rounded my-3"
+        *ngFor="let data of questionsData; let i = index"
+      >
+        <div
+          (click)="expandButton($event, data, i)"
+          [(ngModel)]="isExpanded[i]"
+          ngDefaultControl
+          class="questionDefault"
+        >
+          <div class="d-flex justify-content-between p-3">
+            <div class="my-auto" style="padding-right: 18px">
+              <img [src]="cdnUrl + 'question.svg'" alt="" />
+              <span style="margin-right: 10px">{{ data.title }}</span>
+            </div>
+            <div class="my-auto">
+              <i
+                class="fas"
+                [ngClass]="isExpanded[i] ? 'fa-angle-up' : 'fa-angle-down'"
+              ></i>
+            </div>
+          </div>
+        </div>
+        <div
+          [@expandCollapse]="!isExpanded[i] ? 'collapse' : 'expand'"
+          class="border-top"
+        >
+          <div class="py-3 px-5 default-text">
+            <ul class="ul-custom">
+              <ng-container
+                *ngFor="let question of data.questions; let i = index"
+              >
+                <li class="pt-1">
+                  <a href="javascript:void(0)">
+                    <!-- <i class="fas fa-question"></i> -->
+                    <span class="question">
+                      &nbsp;
+                      {{ question.question }}
+                    </span>
+                  </a>
+                  <div
+                    class="reply"
+                    [class.custom-border]="i < data.questions.length - 1"
+                  >
+                    <p class="p-3 m-3" [innerHTML]="question.answer"></p>
+                  </div>
+                </li>
+              </ng-container>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="space-50"></div>
+  </div>
+</div>
+<div *ngIf="!questionsData" class="height-edit-decond w-100">
+  <div class="parent-loading">
+    <div class="loader"></div>
+    <p class="text-center mt-2">
+      {{ "modules.menu.serverNotFound" | translate }}...
+    </p>
+  </div>
+</div>
+<div *ngIf="questionsData" class="w-100 text-center p-5">
+  <small *ngIf="!questionsData?.length && !search" class="text-danger">
+    موردی یافت نشد
+  </small>
+</div>

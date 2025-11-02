@@ -1,0 +1,26 @@
+<div id="mySidenav" class="sidenav">
+  <button href="javascript:void(0)" class="closebtn btn" (click)="closeNav()">&times;</button>
+  <a class="router-link" routerLink="/panel/services"><i class="fas fa-cloud"></i> سرویس ها </a>
+  <a class="router-link" routerLink="/panel/blog"><i class="far fa-newspaper"></i> وبلاگ ها  </a>
+  <a class="router-link" routerLink="/panel/guideline"><i class="far fa-newspaper"></i> راهنماها و مستندات  </a>
+  <a class="router-link" routerLink="/panel/webinar"><i class="far fa-newspaper"></i> وبینار ها </a>
+  <a class="router-link" routerLink="/panel/question"><i class="far fa-newspaper"></i> سوالات متداول </a>
+  <a class="router-link" routerLink="/panel/category-service"><i class="fas fa-tags"></i> دسته بندی سرویس ها </a>
+  <a class="router-link" routerLink="/home"><i class="fas fa-sign-out-alt"></i> بازگشت به صفحه اصلی </a>
+
+</div>
+
+<div id="main-content">
+<div class="container-fluid text-right">
+  <div class="" style="font-size:30px;cursor:pointer;direction: rtl;" (click)="openNav()">&#9776;</div>
+ <div class="row">
+
+   <div class="col-md-10 mx-auto">
+     <div class="space-50"></div>
+     <router-outlet></router-outlet>
+     <div class="space-50"></div>
+   </div>
+ </div>
+</div>
+</div>
+

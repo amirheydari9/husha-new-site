@@ -1,0 +1,59 @@
+<div style="direction: rtl;">
+    <h4> وبلاگ ها</h4>
+    <div class="space-30"></div>
+    <button class="btn btn-primary btn-default btn-hover btn-lg" routerLink="/panel/blog/add-blog"> اضافه کردن </button>
+    <div class="space-30"></div>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col">شماره </th>
+                    <th scope="col"> نام وبلاگ </th>
+                    <th scope="col"> توضیحات مختصر </th>
+                    <!--            <th scope="col"> کلمات کلیدی </th>-->
+                    <th scope="col"> تاریخ انتشار </th>
+                    <!--            <th scope="col"> تاریخ تغییر </th>-->
+                    <!--            <th scope="col"> وضعیت </th>-->
+                    <th scope="col"> تصویر </th>
+                    <!--            <th scope="col"> نویسنده </th>-->
+                    <th scope="col"> سرویس مربوطه </th>
+                    <th scope="col"> وضعیت </th>
+                    <th scope="col"> عملیات
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let service of dataInput | paginate:  config">
+                    <th scope="row">{{service.id}}</th>
+                    <td>{{service.title}}</td>
+                    <td>{{service.summary | slice:0 : 10}}...</td>
+                    <!--            <td>{{service.keyWords}}</td>-->
+                    <td>{{service.createDate | jalali}}</td>
+                    <!--            <td>{{service.lastModify | persianDate}}</td>-->
+                    <!--            <td>{{service.status}}</td>-->
+                    <td>
+                        <img style="width: 50px" [src]="service.image">
+                    </td>
+                    <!--            <td>{{service.creator.lastName}}</td>-->
+                    <td>
+                        <span> {{service.service.title}}</span>
+                    </td>
+                    <td>{{getStatus(service.status)}}</td>
+                    <td class="d-flex flex-row">
+                        <!--      <button class="btn btn-info mb-2 mr-md-2 mb-md-0">نمایش</button>-->
+                        <button (click)="edit(service.id)" class="btn mx-1 btn-warning mr-0 mr-md-2 mb-2 mb-md-0"> تغییر
+                        </button>
+                        <button (click)="delete(service.id)" class="btn btn-danger mr-0  mr-md-2 mb-2 mb-md-0"> حذف
+                        </button>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+    <div class="col-lg-10 col-12 mx-auto">
+        <pagination-controls (pageChange)="pageChange($event)" [directionLinks]="true" previousLabel="" nextLabel="">
+        </pagination-controls>
+    </div>
+</div>

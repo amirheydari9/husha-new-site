@@ -1,0 +1,38 @@
+<div class="row" style="direction: rtl;">
+    <div class="col-10 text-left">
+        <a (click)="goBack()" class="back"> برگشت <i class="fas fa-long-arrow-alt-left"></i></a>
+    </div>
+    <div class="col-md-8 mx-auto p-2 p-md-4 bg-light rounded">
+
+        <form [formGroup]="formGroup">
+            <div class="form-group">
+                <label> سوال</label>
+                <input type="text" class="form-control" formControlName="question" aria-describedby="emailHelp">
+                <small *ngIf="question.hasError('required') && question.touched" class="form-text text-danger"> پر کردن فیلد
+                    اجباری می باشد.</small>
+                <small *ngIf="question.hasError('maxlength') && question.touched" class="form-text text-danger"> متن
+                    نباید بیشتر از ۲۵۰ حروف باشد</small>
+            </div>
+
+            <div class="form-group">
+                <label> جواب </label>
+                <ckeditor [config]="ckeConfig" class="cke_rtl " formControlName="answer" data="<p>توضیحات</p>">
+                </ckeditor>
+                <small *ngIf="answer.hasError('required') && answer.touched" class="form-text text-danger"> پر
+                    کردن
+                    فیلد اجباری می باشد.</small>
+            </div>
+            <div class="form-group">
+                <label> سرویس مربوطه </label>
+                <ng-select [items]="serviceData" [virtualScroll]="true" bindLabel="title" bindValue="id"
+                    placeholder="سرویس مربوطه را انتخاب کنید " formControlName="serviceId">
+                </ng-select>
+                <small *ngIf="serviceId.hasError('required') && serviceId.touched" class="form-text text-danger">
+                    پر کردن فیلد اجباری می باشد.</small>
+            </div>
+            <button type="submit" [disabled]="formGroup.invalid" [class.disabled]="formGroup.invalid"
+                class="mt-1 btn btn-primary px-3-custom" (click)="submit()"> ثبت </button>
+
+        </form>
+    </div>
+</div>

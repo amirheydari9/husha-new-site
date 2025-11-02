@@ -1,1 +1,460 @@
 /* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files */
+
+// Import styles
+@import "src/assets/style/_bootstrap-variables.scss";
+@import "bootstrap/scss/mixins.scss";
+@import "src/assets/style/all.scss";
+@import "src/assets/style/unility.scss";
+// @import "@sweetalert2/theme-bootstrap-4/bootstrap-4.scss";
+@import "swiper/css/swiper.min.css";
+@import "ngx-toastr/toastr.css";
+// @import "sweetalert2/dist/sweetalert2.min.css";
+@import "@ng-select/ng-select/themes/default.theme.css";
+@import "aos/dist/aos.css";
+@import "src/assets/style/custom.scss";
+[dir="rtl"] .ml-auto,
+[dir="rtl"] .mx-auto {
+  margin-right: auto !important;
+}
+[dir="rtl"] .ml-0,
+[dir="rtl"] .mx-0 {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+body,
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 300;
+}
+
+a {
+  color: #533f03;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #533f03;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+Browser Upgrade Prompt
+========================================================================== */
+.browserupgrade {
+  margin: 0.2em 0;
+  background: #ccc;
+  color: #000;
+  padding: 0.2em 0;
+}
+
+/* ==========================================================================
+Generic styles
+========================================================================== */
+
+/* Error highlight on input fields */
+.ng-valid[required],
+.ng-valid.required {
+  border-left: 5px solid green;
+}
+
+.ng-invalid:not(form) {
+  border-left: 5px solid red;
+}
+
+/* other generic styles */
+
+.jh-card {
+  padding: 1.5%;
+  margin-top: 20px;
+  border: none;
+}
+
+.error {
+  color: white;
+  background-color: red;
+}
+
+.pad {
+  padding: 10px;
+}
+
+.w-40 {
+  width: 40% !important;
+}
+
+.w-60 {
+  width: 60% !important;
+}
+
+.break {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.readonly {
+  background-color: #eee;
+  opacity: 1;
+}
+
+.footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+/* ==========================================================================
+make sure browsers use the pointer cursor for anchors, even with no href
+========================================================================== */
+a:hover {
+  cursor: pointer;
+}
+
+.hand,
+[jhisortby] {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+Custom alerts for notification
+========================================================================== */
+.alerts {
+  .alert {
+    text-overflow: ellipsis;
+
+    pre {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      padding: 0;
+      margin: 0;
+    }
+
+    .popover pre {
+      font-size: 10px;
+    }
+  }
+
+  .toast {
+    position: fixed;
+    width: 100%;
+
+    &.left {
+      left: 5px;
+    }
+
+    &.right {
+      right: 5px;
+    }
+
+    &.top {
+      top: 55px;
+    }
+
+    &.bottom {
+      bottom: 55px;
+    }
+  }
+}
+
+@media screen and (min-width: 480px) {
+  .alerts .toast {
+    width: 50%;
+  }
+}
+
+/* ==========================================================================
+entity tables helpers
+========================================================================== */
+
+/* Remove Bootstrap padding from the element
+http://stackoverflow.com/questions/19562903/remove-padding-from-columns-in-bootstrap-3 */
+@mixin no-padding($side) {
+  @if $side == "all" {
+    .no-padding {
+      padding: 0 !important;
+    }
+  } @else {
+    .no-padding-#{$side} {
+      padding-#{$side}: 0 !important;
+    }
+  }
+}
+
+@include no-padding("left");
+@include no-padding("right");
+@include no-padding("top");
+@include no-padding("bottom");
+@include no-padding("all");
+
+/* bootstrap 3 input-group 100% width
+http://stackoverflow.com/questions/23436430/bootstrap-3-input-group-100-width */
+.width-min {
+  width: 1% !important;
+}
+
+/* Makes toolbar not wrap on smaller screens
+http://www.sketchingwithcss.com/samplechapter/cheatsheet.html#right */
+.flex-btn-group-container {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+entity detail page css
+========================================================================== */
+.row.jh-entity-details > {
+  dd {
+    margin-bottom: 15px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .row.jh-entity-details > {
+    dt {
+      margin-bottom: 15px;
+    }
+
+    dd {
+      border-bottom: 1px solid #eee;
+      padding-left: 180px;
+      margin-left: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+ui bootstrap tweaks
+========================================================================== */
+.nav,
+.pagination,
+.carousel,
+.panel-title a {
+  cursor: pointer;
+}
+
+.datetime-picker-dropdown > li.date-picker-menu div > table .btn-default,
+.uib-datepicker-popup > li > div.uib-datepicker > table .btn-default {
+  border: 0;
+}
+
+.datetime-picker-dropdown > li.date-picker-menu div > table:focus,
+.uib-datepicker-popup > li > div.uib-datepicker > table:focus {
+  outline: none;
+}
+
+.thread-dump-modal-lock {
+  max-width: 450px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jqx-menu-wrapper {
+  z-index: 3000 !important;
+}
+// top style is from global.scss
+@media (min-width: 992px) {
+  .sidebar-fixed .app-header + .app-body .sidebar {
+    height: calc(100vh - 3px) !important;
+  }
+}
+
+.aside-menu-fixed .aside-menu .tab-content {
+  margin-top: 29px;
+}
+app-sidebar-nav,
+main {
+  margin-top: 55px;
+}
+//.navbar {
+//    position: fixed !important;
+//}
+
+.jqx-widget {
+  font-family: IRANSans, sans-serif !important;
+}
+
+//body{
+//  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+//  &.fa{
+//    font-family: IRANSans , sans-serif !important;
+//  }
+//
+//}
+input {
+  font-family: inherit !important;
+  letter-spacing: normal !important;
+}
+
+a {
+  text-decoration: none !important;
+}
+
+.topMenu {
+  border-color: #c5c5c500 !important;
+  background: #e8e8e800 !important;
+}
+.nav-tabs {
+  display: none;
+}
+.aside-menu {
+  border-right: 1px solid #c8ced3;
+}
+.frame-page {
+  height: 80px;
+  border-bottom: 1px #c8ced3 solid;
+  padding: 10px;
+}
+.padding030 {
+  padding: 10px 20px 0 20px;
+}
+.marginL0 {
+  margin-left: 0 !important;
+}
+.marginR0 {
+  margin-right: 0 !important;
+}
+.app-header .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 145px;
+  height: 45px;
+  padding: 0;
+  margin-right: 0;
+  background-color: transparent;
+}
+@media (min-width: 992px) {
+  .sidebar-fixed .app-header + .app-body .sidebar {
+    height: calc(100vh - 3px) !important;
+  }
+}
+
+.aside-menu-fixed .aside-menu .tab-content {
+  margin-top: 29px;
+}
+
+body {
+  //font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  &.faClass {
+    //font-family: IRANSans , sans-serif !important;
+    font-family: "Vazir", sans-serif !important;
+  }
+}
+
+a {
+  text-decoration: none !important;
+}
+
+@font-face {
+  font-family: Bnazanin;
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot");
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot?#iefix")
+  format("embedded-opentype"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.woff") format("woff"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: Vazir;
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot");
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot?#iefix")
+  format("embedded-opentype"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.woff") format("woff"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: Vazir;
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot");
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot?#iefix")
+  format("embedded-opentype"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.woff") format("woff"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: Vazir;
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot");
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot?#iefix")
+  format("embedded-opentype"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.woff") format("woff"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: Vazir;
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot");
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot?#iefix")
+  format("embedded-opentype"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.woff") format("woff"),
+  url("/assets/style/fonts/IRANSansWeb_Medium.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+}
+@font-face {
+  font-family: IRANSans;
+  font-style: normal;
+  font-weight: 500;
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.woff") format("woff"); /* All Major Browsers */
+}
+
+@font-face {
+  font-family: IRANSans;
+  font-style: normal;
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.ttf") format("woff"); /* All Major Browsers */
+}
+@font-face {
+  font-family: IRANSans;
+  font-style: normal;
+  font-weight: normal;
+  src: url("/assets/style/fonts/IRANSansWeb_Medium.eot") format("woff"); /* All Major Browsers */
+}
+
+.jqx-menu ul,
+.jqx-menu-dropdown,
+.jqx-widget-content {
+  font-family: IRANSans !important;
+}
+
+ul.dropdown-menu {
+  z-index: 100000 !important;
+}
+
+.text-value {
+  font-size: 1rem;
+}
+.small {
+  font-size: 70% !important;
+}
+
+app-sidebar-nav-link-content {
+  font-size: 14px !important;
+  // color: #464646 !important;
+}
+.sidebar .nav-dropdown.open {
+  // background: white !important;
+}
+app-sidebar-nav-items {
+  border-left: 1px #e4e5e6 solid;
+}
+.header-fixed .app-body {
+  margin-top: 0 !important    ;
+}
+.footerContent {
+  padding: 15px;
+}
+.ft-12 {
+  font-size: 12px;
+}

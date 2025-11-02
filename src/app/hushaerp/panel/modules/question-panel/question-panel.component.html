@@ -1,0 +1,42 @@
+<div style="direction: rtl;">
+    <h4>سوالات متداول</h4>
+    <div class="space-30"></div>
+    <button class="btn btn-primary btn-default btn-hover btn-lg" routerLink="/panel/question/action"> اضافه کردن
+    </button>
+    <div class="space-30"></div>
+    <div class="table-responsive">
+        <table class="table">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col">شماره </th>
+                    <th scope="col"> سوال</th>
+                    <th scope="col"> جواب </th>
+                    <th scope="col"> سرویس مربوطه </th>
+                    <th scope="col"> عملیات
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let question of questions | paginate:  config">
+                    <th scope="row">{{question.id}}</th>
+                    <td>{{question.question}}</td>
+                    <td>{{question.answer | slice:0 : 10}}...</td>
+                    <td>
+                        <span> {{question.service.title}}</span>
+                    </td>
+                    <td class="d-flex flex-row">
+                        <button (click)="edit(question.id)" class="mx-1 btn btn-warning mr-0 mr-md-2 mb-2 mb-md-0">
+                            تغییر
+                        </button>
+                        <button (click)="delete(question.id)" class="btn btn-danger mr-0  mr-md-2 mb-2 mb-md-0"> حذف
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-lg-10 col-12 mx-auto">
+        <pagination-controls (pageChange)="pageChange($event)" [directionLinks]="true" previousLabel="" nextLabel="">
+        </pagination-controls>
+    </div>
+</div>

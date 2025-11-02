@@ -1,0 +1,108 @@
+<div
+  class="top-gardinate"
+  [ngClass]="rightDirection ? 'text-right' : 'text-left'"
+>
+  <div class="space-50"></div>
+  <div class="top-topic">
+    <div class="text-center title-container">
+      <h4 class="text-white">مجتمع هوشا</h4>
+      <h5 class="text-white">سرویس ها و راهکار ها</h5>
+    </div>
+    <img [src]="cdnUrl + 'servicestop.svg'" alt="service" class="top-img" />
+  </div>
+  <img [src]="cdnUrl + 'wave.svg'" alt="wave" class="w-100" />
+</div>
+<div class="min-vh-60-custom w-100" *ngIf="serviceByType && serviceByCategory">
+  <div
+    class="container"
+    [ngClass]="rightDirection ? 'text-right' : 'text-left'"
+  >
+    <div class="space-30"></div>
+    <div class="w-100 d-flex justify-content-center">
+      <div
+        class="container-type"
+        (click)="ShowTypeList()"
+        [ngStyle]="{ background: showType ? '#EFFCFF' : '#F1F1F1' }"
+      >
+        <div class="center d-flex pt-3">
+          <p
+            class="title"
+            [ngStyle]="{ color: showType ? '#68D9F2' : '#C2C2C2' }"
+          >
+            سرویس ها
+          </p>
+        </div>
+      </div>
+      <div
+        class="container-type"
+        (click)="ShowCategoryList()"
+        [ngStyle]="{ background: showCategory ? '#EFFCFF' : '#F1F1F1' }"
+      >
+        <div class="center d-flex pt-3">
+          <p
+            class="title"
+            [ngStyle]="{ color: showCategory ? '#68D9F2' : '#C2C2C2' }"
+          >
+            راهکار ها
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="space-50"></div>
+    <ul class="ul-custom" *ngIf="showType">
+      <li *ngFor="let type of serviceByType">
+        <div class="w-100 text-center justify-content-center">
+          <h2 class="title-gary">
+            {{ type.title }}
+          </h2>
+        </div>
+        <div class="row">
+          <div
+            class="col-sm-6 col-12 col-md-4 col-xl-3"
+            *ngFor="let service of type.services"
+          >
+            <jhi-cloud-service
+              [rightDirection]="rightDirection"
+              [productDataInput]="service"
+              (clickEvent)="open($event)"
+            >
+            </jhi-cloud-service>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <ul class="ul-custom" *ngIf="showCategory">
+      <li *ngFor="let category of serviceByCategory">
+        <div class="w-100 text-center justify-content-center">
+          <h2 class="title-gary">
+            {{ category.title }}
+          </h2>
+        </div>
+        <div class="row">
+          <div
+            class="col-sm-6 col-12 col-md-4 col-xl-3"
+            *ngFor="let service of category.services"
+          >
+            <jhi-cloud-service
+              [rightDirection]="rightDirection"
+              [productDataInput]="service"
+              (clickEvent)="open($event)"
+            >
+            </jhi-cloud-service>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+<div
+  *ngIf="!serviceByCategory && !serviceByType"
+  class="height-edit-decond w-100"
+>
+  <div class="parent-loading">
+    <div class="loader"></div>
+    <p class="text-center mt-2">
+      {{ "modules.menu.serverNotFound" | translate }}...
+    </p>
+  </div>
+</div>

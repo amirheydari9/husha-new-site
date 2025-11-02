@@ -1,0 +1,183 @@
+<div
+  class="shadow-custom"
+  [ngStyle]="{
+    background: gradiantBackground
+      ? 'linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(1,152,239,1) 100%)'
+      : blueBackground
+      ? '#68D9F2'
+      : 'white'
+  }"
+>
+  <div class="container">
+    <div class="d-flex bd-highlight w-100">
+      <div
+        class="padding-7 font-size main-color cursor-pointer"
+        *ngIf="isAuthenticated()"
+      >
+        <div class="btn-group">
+          <a
+            [class]="whiteMenu ? 'main-color-white' : 'main-color'"
+            class="dropdown-toggle d-inline-block font-size"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+            [routerLinkActive]="[activeCustom]"
+            ><i class="fas fa-user-circle"></i>
+            {{ userName || ("modules.menu.account" | translate) }}
+          </a>
+          <div
+            class="dropdown-menu dropdown-animate"
+            [ngClass]="
+              rightDir
+                ? 'dropdown-menu-right text-right'
+                : 'dropdown-menu-left text-left'
+            "
+          >
+            <button
+              class="dropdown-item main-color font-size"
+              type="button"
+              routerLink="/password"
+            >
+              {{ "modules.menu.changePassword" | translate }}
+            </button>
+            <button
+              class="dropdown-item main-color font-size"
+              type="button"
+              (click)="logout()"
+            >
+              {{ "modules.menu.logOut" | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="p-2" *ngIf="isAuthenticated() && isAdmin()">
+        <a
+          [class]="whiteMenu ? 'main-color-white' : 'main-color'"
+          class="font-size"
+          [routerLink]="'/panel'"
+          [routerLinkActive]="[activeCustom]"
+        >
+          پنل
+        </a>
+      </div>
+      <!-- <div class="p-2" *ngIf="isAuthenticated()">
+                <a class="main-color font-size" href="https://erp.hushaerp.com/home/dashboard/0/0"
+                    [routerLinkActive]="['active-custom']">
+                    مجتمع ابری هوشا
+                </a>
+            </div> -->
+      <div class="p-2" *ngIf="isAuthenticated()">
+        <a
+          [class]="whiteMenu ? 'main-color-white' : 'main-color'"
+          class="font-size"
+          [routerLinkActive]="[activeCustom]"
+        >
+          پرتال مشتریان
+        </a>
+      </div>
+      <div class="p-2" *ngIf="isAuthenticated()">
+        <a
+          [class]="whiteMenu ? 'main-color-white' : 'main-color'"
+          class="font-size"
+          [routerLinkActive]="[activeCustom]"
+        >
+          خدمات آنلاین
+        </a>
+      </div>
+      <!--            <div class="p-2"><a class="main-color font-size" [routerLink]="['/basket']" [routerLinkActive]="['active-custom']"> <i class="fas fa-shopping-cart mt-1"></i></a> </div>-->
+    </div>
+    <nav class="navbar navbar-expand-lg text-right px-0" id="custom-navbar">
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="d-md-block d-lg-none">
+        <ng-container *ngTemplateOutlet="h_menu"></ng-container>
+      </div>
+      <div
+        class="collapse navbar-collapse"
+        id="navbarNavDropdown"
+        [ngClass]="rightDir ? 'text-right' : 'text-left'"
+      >
+        <ul
+          class="navbar-nav"
+          [class]="whiteMenu ? 'navbar-nav-white' : 'navbar-nav-normal'"
+          [ngClass]="rightDir ? ' pr-1' : 'mrl-auto'"
+        >
+          <li class="nav-item" *ngFor="let item of menuList">
+            <a
+              *ngIf="!whiteMenu"
+              class="nav-link py-1 px-1 px-lg-2"
+              [routerLink]="item.router"
+              (click)="changeBackground(item.router)"
+              [routerLinkActive]="['active-custom-normal']"
+              >{{ item.caption }}</a
+            >
+            <a
+              *ngIf="whiteMenu"
+              class="nav-link py-1 px-1 px-lg-2"
+              [routerLink]="item.router"
+              (click)="changeBackground(item.router)"
+              [routerLinkActive]="['active-custom-white']"
+              >{{ item.caption }}</a
+            >
+          </li>
+        </ul>
+      </div>
+      <div class="d-none d-lg-block">
+        <ng-container *ngTemplateOutlet="h_menu"></ng-container>
+      </div>
+    </nav>
+  </div>
+</div>
+<ng-template #h_menu>
+  <div
+    class="py-2 font-size main-color cursor-pointer"
+    [ngClass]="rightDir ? 'mr-auto' : 'ml-auto'"
+    style="max-height: 40px"
+  >
+    <div class="btn-group z-index-100">
+      <!-- <a type="button" class="main-color d-inline-block font-size" data-toggle="dropdown" aria-haspopup="true"
+                aria-expanded="false">
+                <i class="fas fa-globe mx-1"></i> {{'modules.menu.language' | translate}}
+            </a>
+            <div class="dropdown-menu dropdown-animate z-index-100"
+                [ngClass]="rightDir? 'dropdown-menu-right text-right' : 'dropdown-menu-left text-left'">
+                <button class=" dropdown-item " type="button" (click)="setLang('fa')"> فارسی </button>
+                <button class="dropdown-item" type="button" (click)="setLang('en')">English</button>
+            </div> -->
+      <div
+        style="margin-right: 25px; margin-left: 25px"
+        *ngIf="!isAuthenticated()"
+      >
+        <a
+          [class]="whiteMenu ? 'main-color-white' : 'main-color'"
+          class="font-size"
+          (click)="changeBackground('/signin')"
+          href="https://my.hushaerp.com/signin"
+          [routerLinkActive]="['active-custom']"
+        >
+          <i class="fas fa-user mx-1"></i>
+          {{ "modules.menu.login" | translate }}
+        </a>
+      </div>
+      <div style="margin-right: 35px; margin-left: 35px">
+        <img
+          [src]="imageCdnUrl + 'hushaerplogo.svg'"
+          class="logo-warpper"
+          [ngClass]="rightDir ? 'logo-right' : 'logo-left'"
+          alt="hushaerp"
+          width="70px"
+        />
+      </div>
+    </div>
+  </div>
+</ng-template>

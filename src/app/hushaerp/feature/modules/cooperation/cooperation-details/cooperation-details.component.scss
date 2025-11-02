@@ -1,0 +1,38 @@
+
+@import "src/assets/style/variables";
+.header-cooperation{
+  height: 400px;
+  background: url("https://husha.s3.ir-thr-at1.arvanstorage.com/images/abstract-shapes-12.svg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  width: 100%;
+  position: absolute;
+  top:0;
+  left: 0;
+  z-index:-2;
+}
+
+.bg-form{
+  color: #ffffff;
+  padding: 20px;
+}
+
+
+.icon-upload{
+  text-align: center;
+  i{
+    font-size: 60px;
+  }
+}
+
+.border-uplade{
+  text-align: center;
+  border: 2px dashed rgba(#fff , .7);
+  padding: 10px 5px;
+}
+
+.btn-secondary{
+  background: transparent !important;
+  color: #ffffff !important;
+  border : 2px solid $button-color;
+}

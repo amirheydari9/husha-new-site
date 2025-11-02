@@ -1,0 +1,100 @@
+<div class="space-100"></div>
+
+<div class="container" [ngClass]="rightDirection? 'text-right' :'text-left' ">
+  <div class="row">
+    <div class="col-lg-8">
+
+      <div class="d-flex justify-content-between border-bottom pb-2">
+        <div class="default-header">{{'modules.basket.title' | translate}}</div>
+        <div class="item my-auto"> {{count}} {{'modules.basket.item' | translate}} </div>
+      </div>
+      <div *ngIf="basketInfo.length == 0">
+        <div class="empty-basket mb-4">
+          <div class="img-container-empty-basket col-10 col-md-5 mx-auto">
+            <img [src]="imageCdnUrl+'online-shopping.svg'" alt="">
+          </div>
+          <div class="text-container-empty-basket text-center my-2">
+            <p>{{'modules.basket.emptyBasket' | translate}} </p>
+          </div>
+        </div>
+
+      </div>
+      <div *ngFor="let dataInput of basketInfo">
+        <div class="row mt-3">
+          <div class="col-10 col-md-8">
+            <div class="media">
+              <div class="max-width-15  mr-3">
+                <img [src]="dataInput.img" alt="">
+              </div>
+              <div class="p-2 my-auto">
+                <h2 class="default-header font-size-16" (click)="gotoBasket(dataInput)"> {{dataInput.name}}</h2>
+                <div class="main-color font-size-sm">
+                  <span>{{'modules.basket.monthPickCaption' | translate}} {{dataInput.month}}</span>
+                  <span> {{'modules.basket.monthPick' | translate}} </span>
+
+                </div>
+              </div>
+
+            </div>
+            <div class="space-30 d-block d-md-none"></div>
+          </div>
+          <div class="col-2 col-md-4 text-left my-auto">
+            <div>
+              <button class="btn" (click)="deleteService(dataInput.id)">
+                <i class="far fa-trash-alt mx-0 mx-md-1"></i>
+                <span class="d-none d-md-inline-block"> {{'modules.basket.remove' | translate}} </span> </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+    <div class="col-lg-4">
+      <div class="p-2 p-md-3 shadow rounded border">
+
+        <h2 class="default-header pb-3 border-bottom"> {{'modules.basket.paymentDetails' | translate}}</h2>
+
+        <div class="d-flex justify-content-between">
+          <div>
+            <ul class="ul-custom">
+              <li>
+                {{'modules.basket.totalPrice' | translate}}
+              </li>
+              <li>
+                {{'modules.basket.offPrices' | translate}}
+              </li>
+              <li>
+                {{'modules.basket.paymentPrice' | translate}}
+              </li>
+            </ul>
+          </div>
+          <div>
+            <ul class="ul-custom" [ngClass]="rightDirection? 'text-left' :'text-right' ">
+              <li>
+                {{total |number}} {{'modules.productCaption.arz' | translate}}
+              </li>
+              <li>
+                0%
+              </li>
+              <li>
+                {{total | number}} {{'modules.productCaption.arz' | translate}}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="text-center mt-5 mb-3">
+          <button class="btn btn-block btn-primary btn-default btn-hover" (click)="shopService()">
+            {{'modules.basket.continueShoppingButton' | translate}}</button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="space-50"></div>

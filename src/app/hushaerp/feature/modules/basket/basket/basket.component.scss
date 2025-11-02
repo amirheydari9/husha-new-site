@@ -1,0 +1,31 @@
+// @import "src/main/webapp/content/assets/style/variables";
+@import "../../../../../../assets/style/variables";
+
+.item{
+  font-size: 1rem;
+  color: rgba(#000 , .7);
+}
+.max-width-15{
+  width: 7rem;
+  img{
+    width: 100%;
+  }
+}
+
+.font-size-16{
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.img-container-empty-basket{
+  width: 100%;
+  img{
+    width: 100%;
+  }
+}
+
+@media all and (max-width:767px) {
+  .font-size-sm{
+    font-size: 0.75rem;
+  }
+}

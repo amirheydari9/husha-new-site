@@ -1,0 +1,34 @@
+.found{
+  width: 100%;
+  height: 100vh;
+}
+.wrapper{
+  font-size: 14rem;
+
+  font-weight: 100;
+  span{
+    display: inline-block;
+  }
+}
+.main-wrapper{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50% , -50%);
+  color: #fff;
+  text-align: center;
+}
+.font-size{
+  font-size: 1.5rem;
+}
+.btn-edit{
+  border:1px solid rgba(#fff , .1);
+  box-shadow: 0 0 10px rgba(#000 , .5);
+}
+@media screen and (max-width: 770px) {
+  .wrapper {
+    font-size: 9rem !important;
+
+  }
+
+}

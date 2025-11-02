@@ -1,0 +1,70 @@
+<section class="min-vh-60-custom w-100" *ngIf="dataInput">
+  <div class=" container">
+    <div class="space-100"></div>
+
+    <div class="row d-flex justify-content-center">
+      <div class="col-md-10 col-12 d-flex justify-content-end" [ngClass]="rightDirection? 'text-left' :'text-right' ">
+        <a class="back-button" (click)="goBack()">
+          <i class="fas " [ngClass]="rightDirection? 'fa-arrow-left ml-1' :'fa-arrow-right mr-1' "></i>
+          {{'modules.blogCaption.back' | translate}} </a>
+      </div>
+      <div class="col-md-10 col-12" [ngClass]="rightDirection?'text-right' :'text-left' ">
+
+        <div class="space-50"></div>
+        <h4 class="d-inline-block  ">{{dataInput.title}}</h4>
+        <div class=" bd-highlight category-cart mb-3" *ngIf="dataInput.service">
+          <i class="fas fa-calendar-alt" [ngClass]="rightDirection? 'ml-1' : 'mr-1'"></i>
+          {{dataInput.createDate | jalali}}
+        </div>
+
+        <div class="d-flex flex-row flex-wrap" [ngClass]="rightDirection? 'ml-1' : 'mr-1'">
+          <div *ngFor="let keyword of dataInput.keywords;let i= index" class="">
+            <span class="badge badge-blue" *ngIf="i<3">{{keyword.title}}</span>
+          </div>
+        </div>
+        <!--        <div class="d-flex flex-row  bd-highlight mb-2">-->
+        <!--          <div class=" bd-highlight category-cart" [ngClass]="rightDirection? 'ml-1' : 'mr-1'"-->
+        <!--               *ngFor="let keyword of dataInput.keywords;let i= index">-->
+        <!--        <span class="d-inline-block badge badge-blue" *ngIf="i<3">-->
+        <!--         {{keyword.title}}-->
+        <!--        </span>-->
+        <!--          </div>-->
+
+        <!--        </div>-->
+        <!--        <div class=" bd-highlight category-cart" *ngIf="dataInput.service">-->
+        <!--          <i class="fas fa-tags" [ngClass]="rightDirection? 'ml-1' : 'mr-1'"></i>-->
+        <!--          {{dataInput.service.serviceType.title}}-->
+        <!--        </div>-->
+        <p class="default-text my-3">{{dataInput.summary}}</p>
+        <div class="default-text" [innerHTML]="dataInput.description"></div>
+        <div class="space-50"></div>
+        <div class="img-container-details text-center d-flex justify-content-center">
+          <div class="col-12 col-md-10 col-lg-4">
+            <img [src]="dataInput.image" alt="هوشاارپ">
+          </div>
+        </div>
+        <div class="my-4">
+          <p>{{'modules.blogCaption.share' | translate}}</p>
+          <ul class="social-media">
+            <li><a target="_blank" href="" class="btn"> <i class="fab fa-instagram"></i> </a></li>
+            <li><a target="_blank" href="https://www.linkedin.com/company/69051641" class="btn"><i
+                  class="fab fa-linkedin"></i> </a></li>
+            <li><a target="_blank" href="https://t.me/HushaERP" class="btn"><i class="fab fa-telegram"></i> </a></li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<div *ngIf="!dataInput" class=" height-edit-decond w-100 ">
+  <div class="parent-loading">
+    <div class="loader"></div>
+    <p class="text-center mt-2">
+      {{'modules.menu.serverNotFound' | translate}}...
+    </p>
+  </div>
+</div>

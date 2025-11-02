@@ -1,0 +1,21 @@
+<!-- <div id="loading1" class="loading  bg-primary w-100 vh-100">
+    <div class="d-flex justify-content-center">
+        <div class="spinner-border" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+</div> -->
+<div [id]="spinnerId"  class="bg-primary loading  w-100 vh-100">
+    <!-- <i class="fas fa-spinner fa-spin fa-5x m-auto text-white"></i> -->
+    <div class="spinner-border m-auto text-white" role="status">
+      <span class="sr-only"></span>
+    </div>
+  </div>
+<div [hidden]="!show"  class="background-site">
+    <jhi-navbar (changeLanguage)="setLanguage($event)" (changeDirection)="changeDirection()"
+        [rightDir]="rightDirection"></jhi-navbar>
+    <router-outlet></router-outlet>
+    <button class="upIcon btn" *ngIf="isShow" (click)="gotoTop()">
+        <i class="fas fa-arrow-up "></i></button>
+    <jhi-footer [rightDir]="rightDirection"></jhi-footer>
+</div>

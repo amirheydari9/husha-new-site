@@ -1,0 +1,60 @@
+<section class="min-vh-60-custom w-100">
+  <app-backgeround-site></app-backgeround-site>
+  <div class="space-50"></div>
+  <div class="container">
+    <div class="row">
+      <div
+        class="col-md-6 text-left"
+        [ngClass]="rightDirection ? 'text-right' : 'text-left'"
+      >
+        <div class="space-100"></div>
+        <h2 class="large-header">
+          {{ "modules.cooperation.title" | translate }}
+        </h2>
+        <div class="space-30"></div>
+        <p class="default-text large-text">
+          {{ "modules.cooperation.titleMessage" | translate }}
+        </p>
+      </div>
+      <div class="col-md-6 my-auto">
+        <div class="img-container-support">
+          <img [src]="cdnUrl + 'cooperation-top.svg'" alt="" class="img" />
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="space-100"></div>
+        <P class="default-text medium-text text-center">
+          {{ "modules.cooperation.descriptionMessage" | translate }}
+        </P>
+      </div>
+    </div>
+  </div>
+  <div class="container text-center">
+    <div class="space-30"></div>
+    <div class="row">
+      <div
+        class="col-12 col-md-6 col-lg-3 mb-5"
+        *ngFor="let item of cooData"
+        style="height: 285px"
+      >
+        <div class="uk-card">
+          <a
+            (click)="cooperation(item.cardID)"
+            class="card {{ item.className }} uk-align-center"
+          >
+            <div class="overlay"></div>
+            <div class="circle">
+              <img [src]="item.icon" [alt]="item.cardTitle" />
+            </div>
+            <div class="z-index-100">
+              <p class="card-title">{{ item.cardTitle }}</p>
+              <p class="discript">{{ item.cardDescription }}</p>
+              <button class="coopration-button">{{ item.clickButton }}</button>
+            </div>
+          </a>
+        </div>
+        <div class="space-30"></div>
+      </div>
+    </div>
+  </div>
+</section>

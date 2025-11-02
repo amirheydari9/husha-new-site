@@ -1,0 +1,110 @@
+@import "src/assets/style/variables";
+
+.button-select {
+  border: 2px solid transparent;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  //box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+  i {
+    font-size: 35px;
+  }
+  &.active-button {
+    //background: rgba($button-color , .1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 3px 6px rgba(0, 0, 0, 0.15);
+    border-color: $main-color;
+  }
+}
+
+.category-service {
+  .tooltip-category {
+    //content: "This Is Tooltip content";
+    color: #ffffff;
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    //width: 180px;
+    white-space: pre;
+    //height: 30px;
+    background: $main-color;
+    font-size: 0.9rem;
+    padding: 3px 10px;
+    text-align: center;
+    line-height: 2;
+    border-radius: 6px;
+    transition: 0.5s;
+    opacity: 0;
+    z-index: 1;
+    &:after {
+      content: "";
+      position: absolute;
+      top: 80%;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      transition: 0.5s;
+      opacity: 0;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: transparent $main-color $main-color transparent;
+    }
+  }
+
+  &:hover {
+    .tooltip-category {
+      opacity: 1;
+      &:after {
+        opacity: 1;
+      }
+    }
+  }
+}
+.top-gardinate {
+  width: 100%;
+  height: fit-content;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(1, 152, 239, 1) 100%
+  );
+}
+.top-topic {
+  justify-content: center;
+  text-align: center;
+}
+.top-img {
+  width: 50%;
+  max-width: 500px;
+  min-width: 200px;
+  height: auto;
+}
+.container-type {
+  width: 180px;
+  height: 40px;
+  position: relative;
+  background: #00c9a7;
+  border-radius: 10px;
+  margin: 7px;
+  cursor: pointer;
+}
+
+.center {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+@media only screen and (min-width: 600px) {
+  .top-topic {
+    justify-content: center;
+    width: 100%;
+    display: flex;
+  }
+}
+.title-container {
+  margin-top: 10%;
+}
+.title{
+  font-size: 16px
+}

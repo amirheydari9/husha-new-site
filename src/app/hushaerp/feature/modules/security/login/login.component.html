@@ -1,0 +1,63 @@
+<div class="container d-flex flex-column justify-content-center">
+  <div class="row d-flex justify-content-center">
+    <div class="col-md-12 pt-3" [ngClass]="rightDir? 'text-right' : 'text-left'">
+      <!-- <div class="space-80"></div> -->
+      <form [formGroup]="formGroup">
+        <div [class.rtl-direction-input-custom]="rightDir">
+          <label> {{'modules.login.emailCaption' | translate}}
+            <span class="required text-danger">*</span>
+          </label>
+          <div class="input-group" style="border-radius: 10px">
+            <span class="input-group-text"
+              [style.backgroundColor]="(f.username.invalid && f.username.touched)? '#FF5555' : '#68D9F2'"><i
+                class="fas fa-user"></i></span>
+            <input type="text" formControlName="username" class="form-control custom-input-border" id="username"
+              style="background: #F1F1F1;border: none" (keyup.enter)="keytab($event)"
+              placeholder="{{'modules.login.emailCaption' | translate}}"
+              [class.is-invalid]="f.username.invalid  && isSubmit">
+          </div>
+          <div class="space-error">
+            <div *ngIf="f.username.invalid && f.username.touched" class="text-danger">
+              <small *ngIf="f.username.hasError('required')"> {{'Msg.Required' | translate}}</small>
+            </div>
+          </div>
+        </div>
+        <div [class.rtl-direction-input-custom]="rightDir">
+          <div class="d-flex justify-content-between">
+            <label>{{'modules.login.passwordCaption' | translate}}
+              <span class="required text-danger">*</span>
+            </label>
+          </div>
+          <div class="input-group " style="border-radius: 10px">
+            <span class="input-group-text"
+              [style.backgroundColor]="(f.password.invalid && f.password.touched)? '#FF5555' : '#68D9F2'"><i
+                class="fas fa-key"></i></span>
+            <input type="password" formControlName="password" class="form-control custom-input-border"
+              style="background: #F1F1F1;border: none" id="password"
+              placeholder="{{'modules.login.passwordCaption' | translate}}"
+              [class.is-invalid]="f.password.invalid && isSubmit">
+          </div>
+          <div class="space-error">
+            <div *ngIf="f.password.invalid && f.password.touched" class="text-danger">
+              <small *ngIf="f.password.hasError('required')"> {{'Msg.Required' | translate}} </small>
+            </div>
+          </div>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input class="form-check-input" type="checkbox"  id="customCheck1" formControlName="remember">
+          <label class="custom-control-label" [ngClass]="rightDir?'check-right-custom': ''" for="customCheck1">
+            <span [ngClass]="rightDir?'mr-4': ''">{{'modules.login.rememberMe' | translate}}</span>
+          </label>
+        </div>
+        <div class="mt-4 mb-3" style="display: flex;width: 100%;justify-content: center">
+          <button class="btn btn-hover btn-lg btn-block custom-class-btn "
+            style=" padding : 0;height:40px ;background-color: #68D9F2;width: 60%;border-radius: 10px"
+            (click)="submit()">
+            <span *ngIf="isSubmit" class="spinner-border spinner-border-sm  mb-1"
+              [ngClass]="rightDir? 'ml-2' : 'mr-2'"></span>
+            {{'modules.login.loginButton' | translate}}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

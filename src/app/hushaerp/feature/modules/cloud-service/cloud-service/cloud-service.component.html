@@ -1,0 +1,15 @@
+<div class="card-link d-flex justify-content-center   py-2 cursor-pointer" (click)="open(productDataInput.id)">
+  <article class="blog-card w-100 ">
+    <img class="post-image" [src]="productDataInput.logo" alt="hushaerp" />
+    <div class="article-details  pt-0" [ngClass]="rightDirection? 'text-right' : 'text-left'">
+      <h3 class="post-title"> {{productDataInput.title}}</h3>
+      <div class="d-flex justify-content-center pb-2">
+        <div class="more-button">
+          <p style="color: #68D9F2">
+            {{'modules.productCaption.more' | translate}}
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+</div>

@@ -1,0 +1,389 @@
+{
+    "Dashboard": "Dashboard",
+    "Husha": "Husha",
+    "welcome": "welcome",
+    "DisplaySettings": "Display Settings",
+    "RTL": "Right To Left",
+    "Theme": "Theme",
+    "Language": "Select Language",
+    "Account": "Account",
+    "Messages": "Messages",
+    "Comment": "Comment",
+    "Settings": "Settings",
+    "Profile": "Profile",
+    "Logout": "Log Out",
+    "Mail": "Mail",
+    "Hire": "Hire us to",
+    "Contacts": "Contacts",
+    "ShipName": "Ship Name",
+    "Home": "Home",
+    "modules": {
+        "sidenav": [
+            {
+                "caption": "Home",
+                "aDropdown": "",
+                "router": "/home",
+                "children": []
+            },
+            {
+                "caption": "services",
+                "liDropdown": "dropdown",
+                "aDropdown": "dropdown-toggle ",
+                "router": "/services",
+                "children": []
+            },
+            {
+                "caption": "blog",
+                "aDropdown": "",
+                "router": "/blog",
+                "children": []
+            },
+            {
+                "caption": "guideline",
+                "aDropdown": "",
+                "router": "/guideline",
+                "children": []
+            },
+            {
+                "caption": "questions",
+                "aDropdown": "",
+                "router": "/questions",
+                "children": []
+            },
+            {
+                "caption": "cooperation",
+                "aDropdown": "",
+                "router": "/cooperation",
+                "children": []
+            }
+        ],
+        "menu": {
+            "topic": "husha",
+            "language": "English",
+            "login": "login",
+            "rightAlign": "Right to left",
+            "leftAlign": "Left to right",
+            "register": "register",
+            "account": "account",
+            "changePassword": "change password",
+            "logOut": "log out",
+            "contact": "contact",
+            "about": "about us",
+            "home": "home",
+            "products": "services",
+            "blog": "blog",
+            "help": "questions",
+            "portal": "account",
+            "dashboard": "dashboard",
+            "adminPanel": "admin panel",
+            "serverNotFound": "please wait"
+        },
+        "home": {
+            "header": "Husha community",
+            "register": "Register now",
+            "playVideo": "play video",
+            "title": "سرویس های ابری مالی، اداری، منابع انسانی و اختصاصی برای بخش های دولتی، صنعت، بازرگانی و کسب و کار",
+            "swiperButton": "Read more",
+            "blogButton": "See more",
+            "aboutUsTitle": "What we do?",
+            "serviceTitle": "Services",
+            "aboutUsDescription": "مجتمع ابری هوشا، نام تجاري مجموعه ای از سرویس های یکپارچه بر بستر ابر برای فعالیت های مالي، اداري، منابع انساني و اختصاصی است که توسط شرکت دانشوران سرمد - نرم افزاری هوشا پایه گذاری شده است. هدف ما اين است که بر بستر ابر، سرویس هایی سریع، هوشمند ، با کاربری آسان و قابلیت های بی نظیر را  در چارچوب معيارهاي فني و با استفاده از آخرين تکنولوژي و با رویکرد استفاده از تکنولوژی های  کاملا\" متن باز را به علاقمندان ارائه دهیم.",
+            "aboutDescriptionSecond": "نرم افزار حسابداري بر مبناي تعهدي هوشا يکي از نرم افزارهاي پرطرفدار و پر کاربر هوشاست که در مورد استقبال طيف وسيعي از مشتريان قرار دارد.نرم افزار حسابداري بر مبناي تعهدي هوش در در دونسخه يکي براي",
+            "cards": [
+                {
+                    "icon": "openSource.svg",
+                    "title": "استفاده از تکنولوژی های بروز و متن باز",
+                    "description": "مجتمع ابری هوشا با استفاده از تکنولوژی های بروز و متن باز و با معماری میکروسرویس ها و در بستری ابری طراحی شده است. توصیه ما استفاده از لینوکس بعنوان سرور و بستگرس یعنوان بانک اطلاعاتی و کروم به عنوان مرورگر می باشد. به دنیای کاملا متن باز خوش آمدید!",
+                    "color": "#00c9a7"
+                },
+                {
+                    "icon": "globalAccess.svg",
+                    "title": "همه چیز، همیشه و همه جا در دسترس",
+                    "description": "با سرویس های مجتمع ابری هوشا، همه چیز، همیشه و همه جا در دسترس است. حسابداران، حسابرسان، پشتیبانان و همه اسناد، مدارک،ضمائم و گزارشات مالی در همه جا برای شما مهیا است.  ",
+                    "color": "#377dff"
+                },
+                {
+                    "icon": "support.svg",
+                    "title": " بستر پشتیبانی ۲۴ ساعته بر خط",
+                    "description": "با مشارکت پشتیبانان، به تیکت های پشتیبانی شما در سریعترین زمان ممکن پاسخ خواهیم داد. پشتیبانی شما توسط مجموعه ای از پشتیبانان مسلط و آموزش دیده انجام می شود.",
+                    "color": "#de4437"
+                }
+            ],
+            "hushaTitle": "چرا مجتمع ابری هوشا را انتخاب کنیم؟",
+            "hushaDescription": "مجتمع ابری هوشا، مجموعه ای است از سرویس های ابری  جهت  یکپارچه سازی عملیات و اطلاعات یک سازمان، شرکت و یا کسب و کار.استفاده از معماری میکرو سرویس و بستر ابری همچنین تکنولوژی های متن باز شامل سیستم عامل و بانک اطلاعاتی و جامع بودن سرویس هایی که در اختیار استفاده کنندگان قرار میگیرد، مجتمع ابری هوشا را از سایرین متمایز کرده است. با مجتمع ابری هوشا، بدون نیاز به هزینه نمودن برای خرید سخت افزار، زیر ساخت و یا خرید سیستم های نرم افزاری می توانید به میزان  نیاز خود چه  از نظر مدت زمان  و چه از نظر حجم اطلاعات از سرویس های متنوع  در پلن های متنوع   استفاده نموده، بدون محدودیت مکانی و در هر لحظه از شبانه روز از سرویس های خود استفاده کنید، گزارشات مدیریتی تهیه نموده و در صورت لزوم از نظارت و حسابرسی حسابرسان بر حسب نیاز استفاده نمائید. در مجتمع ابری هوشا، همه کارها بصورت سرویس در اختیار شماست و می توانید از اطلاعات و سرویس های خود در هر زمان و در هر بستر نرم افزاری استفاده کنید. در مجتمع ابری هوشا، علاوه بر سرویس های نرم افزاری در حوزه  مالی، اداری، منابع انسانی و اختصاصی، پشتیبانی، آموزش، حسابداری و حسابرسی را نیز بر بستر ابر و بصورت آنلاین برای شما فراهم کرده ایم. به ما بپیوندید.",
+            "blogTitle": "news and blog"
+        },
+        "footer": {
+            "topic": " دانشوران سرمد - نرم افزاری هوشا",
+            "hushaDescription": "مجتمع ابری هوشا حاصل تجارب تیم های تحلیل، طراحی، پشتیبانی و برنامه سازی شرکت دانشوران سرمد از سال ۱۳۸۱ و پیش از آن می باشد. ما در سه نسل سیستم های داس، سیستم های ویندوزی و سیستم های وبی تجربه داریم و اینک مجتمع هوشا را تقدیم می کنیم تا بتوانید اوج بگیرید و در فراز ابرها با اطمینان و خاطری آسوده پرواز کنید. ",
+            "products": "محصولات",
+            "blog": "وبلاگ ها",
+            "portal": "portal",
+            "services": "Services",
+            "contact": "Contact with us",
+            "contactCaption": "Contact with us",
+            "fastContact": "Quick access",
+            "emailCaption": "ایمیل:",
+            "email": "hushaerp@hushasoft.ir",
+            "phoneCaption": " امور مشتریان :",
+            "phone": "6726200(021)",
+            "addressCaption": "Address :",
+            "address": "خیابان آزادی، بعد از رودکی، ساختمان پگاه، پلاک 234، طبقه دوم، واحد ۴ second ",
+            "titleOne": "خبر نامه مجتمع ابری هوشا",
+            "titleTwo": "لینک های مفید",
+            "titleThree": "فرصت های شغلی",
+            "titleFour": "راهکار های ابری مجتمع هوشا",
+            "newsText": "برای اگاهی از آخرین خبر های مجتمع ابری هوشا می توانید عضو خبرنامه شوید.",
+            "button": "عضویت",
+            "link1": "شرکت دانشوران سرمد",
+            "link2": "نرم افزاری هوشا",
+            "link3": "پورتال قوانین و مقررات ذیحسابی ",
+            "link4": "بازارچه کتاب هوشا",
+            "JobOfferText": "ارسال رزومه برای نرم افزاری هوشا",
+            "JobOffer1": "فروشنده شو",
+            "JobOffer2": "حسابدار شو",
+            "JobOffer3": "پشتیبان شو",
+            "JobOffer4": "حسابرس شو",
+            "cloudWay1": "برای بخش بازرگانی و کسب و کار",
+            "cloudWay2": "برای بخش دولتی و ذیحسابی ها",
+            "cloudWay3": "برای کسب و کارهای اینترنتی",
+            "cloudWay4": "برای شهرداری و دهیاری ها",
+            "cloudWay5": "برای فدراسیون ها وهیات های ورزشی"
+        },
+        "register": {
+            "title": "Welcome to husha",
+            "description": "Fill out the form to get started.",
+            "AlreadyHaveAccount": "Already have an account?",
+            "login": "Login",
+            "registerButton": "register",
+            "countryCaption": "Country",
+            "chooseCountryCaption": "Choose your country",
+            "fullNameCaption": "Username",
+            "emailCaption": "Email",
+            "passwordCaption": "Password",
+            "confirmPasswordCaption": "Confirm password",
+            "phoneCodeCaption": "Code phone",
+            "phoneCaption": "Number",
+            "idCardCaption": "code melli",
+            "privacyPolicyCaption": "I agree to the Terms and Conditions"
+        },
+        "adverb": [
+            {
+                "title": "سازمان خود را هوشمندانه مدیریت کنید"
+            },
+            {
+                "title": "کسب و کارتان را هوشمندانه کنترل کنید"
+            },
+            {
+                "title": "در مجتمع ابری هوشا، بر فراز ابر ها پرواز کنید"
+            },
+            {
+                "title": "هوشا هوشمند و توانا"
+            },
+            {
+                "title": "دانشوران سرمد، بالنده و پاینده"
+            }
+        ],
+        "messages": {
+            "successTitle": "Success",
+            "errorTitle": "Error",
+            "countryError": "Please choose your country",
+            "formError": "this email is taken",
+            "formSuccess": "Registration failed",
+            "fullNameError": "Please choose your username",
+            "emailError": "Please choose your email",
+            "passwordRequiredError": "Please enter your password",
+            "passwordPatternError": "رمز عبور باید حداقل باید ۸ کاراکتر باشد, با حرف شروع می شود ترکیبی از حروف بزرگ و کوچک و شامل کاراکتر های خاص(نماد ها) باشد",
+            "passwordMissMatch": "The password and its confirmation do not match!",
+            "phoneCodeError": "لطفا پیش شماره را انتخاب کنید",
+            "userExist": "Username is taken",
+            "emailExist": "Email is taken",
+            "phoneError": "لطفا شماره تماس خود را وارد کنید",
+            "idCardError": "وارد کردن کد ملی برای کاربران ایرانی ضروری می باشد",
+            "userWrong": "username or password is wrong",
+            "serverNotConnect": "Server not connected",
+            "monthNotPicked": "pick a month",
+            "areYouSure": "Want to remove this service?",
+            "sendEmailDes": "Please Check your emails for details on how to reset your password.",
+            "notRegistered": "Email address isn't registered! و Please check and try again.",
+            "yesButton": "yes",
+            "resetError": "لطفا دوباره امتحان کنید",
+            "noButton": "no"
+        },
+        "sweetAlert": {
+            "loginUser": {
+                "title": "403",
+                "text": "You must sign in first",
+                "confirmButton": "Go to sign in page"
+            },
+            "cooperation": {
+                "title": "Success",
+                "text": "Thank you for your request, we will send you an email for connection",
+                "confirmButton": "Accept"
+            },
+            "confirmButton": "accept and add to basket",
+            "cancelButton": "cancel",
+            "serviceName": "service name : ",
+            "serviceMonth": "month picked:",
+            "totalPrice": "total price with 9% tax :",
+            "arz": "$",
+            "defaultConfirmButton": "ok",
+            "textMessageSuccess": "your service is registered in your basket",
+            "textMessageError": "something went wrong, try later !"
+        },
+        "login": {
+            "title": "Welcome to husha",
+            "description": "Enter your account information.",
+            "emailCaption": "Username",
+            "passwordCaption": "Password",
+            "rememberMe": "Remember me ?",
+            "forgotPassword": "Forgot Password?",
+            "register": "Signup",
+            "doesntHaveAccount": "Don't have an account",
+            "loginButton": "login"
+        },
+        "resetPassword": {
+            "title": "Reset password",
+            "description": "Please send your email",
+            "emailCaption": "Email",
+            "login": "login",
+            "doesntHaveAccount": "back to login page ?",
+            "loginButton": "send",
+            "currentPassword": "current password",
+            "newPassword": "new password",
+            "again": "confirm"
+        },
+        "blogCaption": {
+            "by": "by :",
+            "tags": "tags",
+            "back": "back",
+            "share": "Share this page :"
+        },
+        "productCaption": {
+            "Price": "Total price",
+            "arz": "tooman",
+            "category": "services category :",
+            "pickDate": "pick a date",
+            "keyWord": "Key word:",
+            "pickMonth": "pick a month",
+            "monthValue": "choose",
+            "addToBasketButton": "confirm service and show invoice",
+            "needHelp": "Need help ? ",
+            "clickHere": "click here",
+            "downloadHelpFile": "Get help users file",
+            "more": "See more",
+            "month": [
+                {
+                    "label": "1 month ",
+                    "value": 1
+                },
+                {
+                    "label": "2 month",
+                    "value": 2
+                },
+                {
+                    "label": "3 month",
+                    "value": 3
+                }
+            ]
+        },
+        "basket": {
+            "title": "shopping cart",
+            "item": "item",
+            "monthPickCaption": "month picked :",
+            "monthPick": "month",
+            "remove": "Remove",
+            "paymentDetails": "Payment details :",
+            "totalPrice": "Total price:",
+            "offPrices": "off :",
+            "paymentPrice": "Payment total :",
+            "continueShoppingButton": "Continue shopping",
+            "emptyBasket": "your basket is empty"
+        },
+        "cooperation": {
+            "title": "Invite to work with hoosha",
+            "titleMessage": "برای پیوستن به خانواده بزرگ هوشایی ها و کسب درامد از طریق مشارکت در خدمات آنلاین . شامل فروش سرویسها پشتیبانی آنلاین حسابداری آنلاین و یا حسابرسی آنلاین به ما بپیوندید. ",
+            "descriptionMessage": "برای شروع در هر یک از زمینه های زیر چنانچه  واجد شرایط و علاقمند هستید ثبت نام نموده و اطلاعات خود را برایمان ارسال کنید.همچنین اپلیکیشن خدمات آنلاین را جهت دریافت درخواستها و پاسخ به آنها از لینک زیر دریافت نموده و بر روی تلفن همراه خود نصب نمایید مابقی اطلاع رسانیها از طریق تلفن همراه و یا داشبورد خدمات آنلاین همین سایت قابل پیگیریست.",
+            "cooperationCard": [
+                {
+                    "cardID": "1",
+                    "className": "seller-husha",
+                    "icon": "seller.svg",
+                    "cardTitle": "Be seller",
+                    "cardDescription": "Join to our sellers team ",
+                    "clickButton": "Click here"
+                },
+                {
+                    "cardID": "2",
+                    "className": "accountant-husha",
+                    "icon": "accountant.svg",
+                    "cardTitle": "Be accountants",
+                    "cardDescription": "Join to our accountants team ",
+                    "clickButton": "Click here"
+                },
+                {
+                    "cardID": "3",
+                    "className": "support-husha",
+                    "icon": "support.svg",
+                    "cardTitle": "Be supporter",
+                    "cardDescription": "Join to our supporters team ",
+                    "clickButton": "Click here"
+                },
+                {
+                    "cardID": "4",
+                    "className": "account-husha",
+                    "icon": "budget.svg",
+                    "cardTitle": "Be auditor",
+                    "cardDescription": "Join to our auditors team ",
+                    "clickButton": "Click here"
+                }
+            ],
+            "cooperationDetails": {
+                "title": "Invite to work with us",
+                "summery": "ما در فرادرس بزرگترین پروژه های مدرسه سازی و دانشگاه سازی آنلاین ایران را به پیش می بریم.",
+                "description": "فرادرس، همیشه به دنبال دعوت به همکاری از افراد خلاق و توانمند است. اگر شما نیز، مستقل از رشته و مقطع تحصیلی، تمایل دارید تا خلاقیت و توانایی های خود را در مسیر اجرای بزرگترین پروژه های آموزشی ایران، کانالیزه کرده و به کار گیرید، دعوت ما به همکاری را پذیرفته و با پر کردن فرم دعوت به همکاری در محورهای مد نظر خود، اعلام آمادگی نمایید.",
+                "formInput": "Description",
+                "formButton": "Send"
+            }
+        },
+        "terms": {
+            "title": "Terms and conditions",
+            "text": "سامانه ملی ایران نوآفرین سامانه\u200Cای جامع در حوزه نوآفرینی کشور است تا امکان رشد و شکوفایی در این حوزه را از طریق تسهیل دسترسی به اطلاعات و امکانات موردنیاز ذینفعان اصلی این حوزه و یکپارچه\u200Cسازی آن\u200Cها، فراهم آورد.",
+            "notes": [
+                " کاربر به شخصی گفته می\u200Cشود که در سامانه ثبت\u200Cنام کرده باشد. شایان ذکراست پس از عضویت، مسئولیت نگهداری از نام کاربری و رمزعبور، به عهده کاربر می\u200Cباشد.",
+                " این سامانه متعهد می\u200Cشود که امنیت اطلاعات ثبت\u200Cنام کنندگان را حفظ نماید. برای جلوگیری از هرگونه دسترسی غیرمجاز و افشای اطلاعات، از همه راه\u200Cهای ممکن استفاده می\u200Cشود. به منظور حفظ حریم شخصی کاربران کلیه اطلاعات ثبت\u200Cشده آن\u200Cها در سرور امن نگهداری می\u200Cشود.",
+                "از آنجایی که اطلاعات این سامانه توسط ثبت\u200Cنام\u200Cکنندگان تکمیل می\u200Cشود، این سامانه نسبت به صحت اطلاعات دریافتی از آنان مسئول نبوده و مسئولیت صحت اطلاعات مرتبط با ثبت\u200Cنام کنندگان بر عهده خود آن\u200Cهاست. همچنین این سامانه تعهدی نسبت به دقت یا کامل بودن اطلاعات و گزارشات حاصله از آن ندارد.",
+                "ثبت\u200Cنام کنندگان متعهد می\u200Cشوند، در صورت تغییر اطلاعاتی مانند اطلاعات تماس، همکاران، و ...، در اسرع وقت نسبت به بروزرسانی اطلاعات در سایت، اقدام نمایند.",
+                " این سامانه تلاش می\u200Cکند در صورت امکان برخی از اطلاعات وارد شده توسط ثبت\u200Cنام کنندگان را با استفاده از پایگاه\u200Cهای داده رسمی کشور،\u200C صحت\u200Cسنجی نماید؛ اما مسئولیت صحت و پایداری اطلاعات وارد شده در نهایت با ثبت\u200Cنام کنندگان است."
+            ]
+        },
+        "questions": {
+            "title": "Regularly questions",
+            "filter": "Dear user, you can filter questions with service name",
+            "selectAll": "select all"
+        }
+    },
+    "notFound": {
+        "number": "404",
+        "text": "The link is broken or the page has been moved",
+        "button": "Go back"
+    },
+    "category": [
+        {
+            "id": "1",
+            "name": "hesabdari umumi",
+            "value": 20
+        },
+        {
+            "id": "2",
+            "name": "hesabdari umumi",
+            "value": 30
+        }
+    ],
+    "Register": "Register",
+    "Login": "Sign in",
+    "Msg": {
+        "Required": "ّField is required"
+    }
+
+}

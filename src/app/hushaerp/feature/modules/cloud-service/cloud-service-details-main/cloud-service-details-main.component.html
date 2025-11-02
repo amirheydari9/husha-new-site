@@ -1,0 +1,21 @@
+<div class="position-relative">
+    <app-second-background></app-second-background>
+<div class="min-vh-60-custom w-100">
+<div class=" w-100" *ngIf="products">
+
+<jhi-cloud-service-details [dataInput]="products"
+                           [rightDirection]="rightDirection"
+                           (backbutton)="backToService()"
+                           (submitButton)="submitButton($event)"
+></jhi-cloud-service-details>
+</div>
+
+<div *ngIf="!products" class=" height-edit-decond w-100 ">
+    <div class="parent-loading">
+        <div class="loader"></div>
+        <p class="text-center mt-2">
+            {{'modules.menu.serverNotFound' | translate}}...
+        </p>
+    </div>
+</div>
+

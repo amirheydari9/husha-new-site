@@ -1,0 +1,8 @@
+<jhi-basket
+  [basketInfo]="shopList"
+  [count]="numberOfShopList"
+  [total]="total"
+  (DeleteItem)="deleteService($event)"
+  (viewItem)="goToService($event)"
+  (FinalPrice)="shop()"
+></jhi-basket>

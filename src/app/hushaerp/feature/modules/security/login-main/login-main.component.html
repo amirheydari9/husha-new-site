@@ -1,0 +1,81 @@
+<div class="container h-100 d-flex flex-column justify-content-center">
+  <div class="row d-flex justify-content-center">
+    <div
+      class="col-lg-5 col-11 col-md-8"
+      [ngClass]="rightDirection ? 'text-right' : 'text-left'"
+    >
+      <div class="space-100"></div>
+      <div style="display: flex; text-align: center; justify-content: center">
+        <img
+          [src]="cdnUrl + 'right-ellipse.svg'"
+          alt="right-ellipse"
+          style="width: 40px; height: 40px"
+        />
+        <h1 style="font-size: 34px; padding: 18px; margin-top: 10px">
+          {{ "modules.login.title" | translate }}
+        </h1>
+        <img
+          [src]="cdnUrl + 'left-ellipse.svg'"
+          alt="left-ellipse"
+          style="width: 40px; height: 40px"
+        />
+      </div>
+      <p
+        style="font-size: 26px; color: #636363; width: 100%; text-align: center"
+      >
+        {{ "modules.login.description" | translate }}
+      </p>
+      <div class="space-50"></div>
+      <div class="border">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="username-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#username"
+              type="button"
+              role="tab"
+              aria-controls="username"
+              aria-selected="true"
+            >
+              ورود با نام کاربری
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="mobile-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#mobile"
+              type="button"
+              role="tab"
+              aria-controls="mobile"
+              aria-selected="false"
+            >
+              ورود/ثبت نام با شماره تلفن
+            </button>
+          </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+          <div
+            class="tab-pane fade show active"
+            id="username"
+            role="tabpanel"
+            aria-labelledby="home-tab"
+          >
+            <app-login [rightDir]="rightDirection"></app-login>
+          </div>
+          <div
+            class="tab-pane fade"
+            id="mobile"
+            role="tabpanel"
+            aria-labelledby="mobile-tab"
+          >
+            <app-mobile-login [rightDir]="rightDirection"></app-mobile-login>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

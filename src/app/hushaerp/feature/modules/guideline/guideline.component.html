@@ -1,0 +1,85 @@
+<div class="container" *ngIf="guideline">
+  <div class="space-30"></div>
+  <div class="d-flex justify-content-center text-center">
+    <img
+      [src]="cdnUrl + 'right-ellipse.svg'"
+      alt="right-ellipse"
+      class="tiny-img"
+    />
+    <h1 class="title">راهنماها و مستندات</h1>
+    <img
+      [src]="cdnUrl + 'left-ellipse.svg'"
+      alt="left-ellipse"
+      class="tiny-img"
+    />
+  </div>
+  <div class="space-50"></div>
+  <div class="row">
+    <div
+      class="col-12 col-md-6 col-lg-4 mb-2"
+      style="max-height: 410px"
+      *ngFor="let item of guideline | paginate : config"
+    >
+      <a class="blog-property">
+        <div class="img-container">
+          <div class="img-container-c1">
+            <div class="img-container-c2">
+              <h2 class="text-white" style="font-size: 16px">
+                {{ item.title }}
+              </h2>
+              <p
+                class="px-1 description"
+                [innerHTML]="item.description | slice : 0 : 150"
+              >
+                <!-- {{item.description | slice:0:150}}... -->
+              </p>
+              <div class="w-100 d-flex" style="padding: 5px">
+                <div
+                  class="bd-highlight category-cart text-white"
+                  *ngIf="item.service"
+                >
+                  <i class="fas fa-calendar-alt"></i>
+                  {{ item.createDate | jalali }}
+                </div>
+                <div
+                  class="bd-highlight category-cart text-white"
+                  *ngIf="item.service"
+                  style="margin: 0 10px"
+                >
+                  <i class="fas fa-tags"></i>
+                  {{ item.service.title }}
+                </div>
+              </div>
+              <button class="btn" (click)="seeGuideline(item.id)">
+                ادامه مطلب
+              </button>
+            </div>
+          </div>
+          <img
+            [src]="item.image"
+            onerror="this.onerror=null;this.src=cdnUrl +  'cloudDocument.svg'"
+            alt="cloud-document"
+          />
+        </div>
+      </a>
+      <div class="space-50"></div>
+    </div>
+  </div>
+  <div class="col-lg-10 col-12 mx-auto text-right" style="margin-top: 20px">
+    <pagination-controls
+      (pageChange)="pageChange($event)"
+      [directionLinks]="true"
+      previousLabel=""
+      nextLabel=""
+    >
+    </pagination-controls>
+  </div>
+</div>
+<div *ngIf="!guideline" class="height-edit-decond w-100">
+  <div class="parent-loading">
+    <div class="loader"></div>
+    <p class="text-center mt-2">
+      {{ "modules.menu.serverNotFound" | translate }}...
+    </p>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<div class="row" style="direction: rtl;">
+  <div class="col-10 text-left">
+    <a (click)="back()" class="back"> برگشت <i class="fas fa-long-arrow-alt-left"></i></a>
+  </div>
+  <div class="col-md-8 mx-auto p-2 p-md-4 bg-light rounded">
+
+    <form [formGroup]="GroupForm" (ngSubmit)="submit()">
+      <div class="form-group">
+        <label> نام وبلاگ </label>
+        <input type="text" class="form-control" formControlName="title" aria-describedby="emailHelp">
+        <small *ngIf="getTitle().hasError('required') && getTitle().touched" class="form-text text-danger"> پر کردن فیلد
+          اجباری می باشد.</small>
+        <small *ngIf="getTitle().hasError('maxlength') && getTitle().touched" class="form-text text-danger"> متن
+          نباید بیشتر از ۲۵۰ حروف باشد</small>
+      </div>
+      <div class="form-group">
+        <label> شرح مختصر </label>
+        <input type="text" class="form-control" formControlName="summary">
+        <small *ngIf="getSummary().hasError('required') && getSummary().touched" class="form-text text-danger"> پر کردن
+          فیلد اجباری می باشد.</small>
+        <small *ngIf="getSummary().hasError('maxlength') && getSummary().touched" class="form-text text-danger"> متن
+          نباید بیشتر از ۲۰۰ حروف باشد</small>
+      </div>
+      <div class="form-group">
+        <label> توضیحات </label>
+        <ckeditor [config]="ckeConfig" class="cke_rtl " formControlName="comment" data="<p>توضیحات</p>"></ckeditor>
+        <small *ngIf="getComment().hasError('required') && getComment().touched" class="form-text text-danger"> پر کردن
+          فیلد اجباری می باشد.</small>
+      </div>
+      <div class="form-group">
+        <label> کلمات کلیدی </label>
+        <ng-select [items]="keywordData" [virtualScroll]="true" bindLabel="title" bindValue="id" [multiple]="true"
+          [addTag]="addCustomKeywords.bind(this)" placeholder="کلمات کلیدی را انتخاب یا اضافه کنید."
+          formControlName="keyWords">
+        </ng-select>
+
+        <small *ngIf="getKeyWords().hasError('required') && getKeyWords().touched" class="form-text text-danger"> پر
+          کردن فیلد اجباری می باشد.</small>
+      </div>
+      <div class="form-group">
+        <label> وضعیت </label>
+        <select class="form-control" formControlName="status">
+          <ng-container *ngFor="let item of statusData">
+            <option [value]="item.value">{{item.title}}</option>
+          </ng-container>
+        </select>
+        <small *ngIf="getStatus().hasError('required') && getStatus().touched" class="form-text text-danger"> پر کردن
+          فیلد اجباری می باشد.</small>
+      </div>
+      <div class="form-group">
+        <label> تصویر </label>
+        <input type="file" class="form-control" placeholder="تصویر را انتخاب کنید" formControlName="img"
+          accept="image/*" (change)="handleInputChange($event)">
+        <small class="text-success" *ngIf="imageSrc?.length"> تصویر انتخاب شده است</small>
+      </div>
+      <div class="form-group">
+        <label> سرویس مربوطه </label>
+        <ng-select [items]="serviceData" [virtualScroll]="true" bindLabel="title" bindValue="id"
+          placeholder="سرویس مربوطه را انتخاب کنید " formControlName="serviceId">
+        </ng-select>
+        <small *ngIf="getBizServices().hasError('required') && getBizServices().touched" class="form-text text-danger">
+          پر کردن فیلد اجباری می باشد.</small>
+      </div>
+      <!--start SEO ------------------------>
+      <div class="form-group">
+        <label>
+          عنوان صفحه 
+          (پیش فرض ، نام وبلاگ قرار میگیرد)
+          </label>
+        <input type="text" class="form-control" formControlName="headTitle">
+        <small *ngIf="getHeadTitle().hasError('maxlength') && getHeadTitle().touched" class="form-text text-danger"> متن
+          نباید بیشتر از 70 حروف باشد</small>
+      </div>
+      <div class="form-group">
+        <label>
+          متا دیسکریپشن 
+          (پیش فرض ، شرح مختصر قرار میگیرد) 
+        </label>
+        <input type="text" class="form-control" formControlName="headDescription">
+        <small *ngIf="getHeadDescription().hasError('maxlength') && getHeadDescription().touched" class="form-text text-danger"> متن
+          نباید بیشتر از 150 حروف باشد</small>
+      </div>
+      <!--end SEO ------------------------>
+      <button type="submit" [disabled]="GroupForm.invalid" [class.disabled]="GroupForm.invalid"
+        class="btn btn-primary px-3-custom mt-1"> ثبت </button>
+    </form>
+  </div>
+</div>

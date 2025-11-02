@@ -1,0 +1,24 @@
+.upIcon {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  text-align: center;
+  outline: none;
+  z-index: 100;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #377dff;
+  color: #fff;
+  font-size: 0.75rem;
+  border-radius: 0.3125rem;
+  opacity: 0.5;
+  transition: 0.3s ease-out;
+}
+.upIcon i {
+  color: #ffffff;
+}
+.upIcon:hover {
+  opacity: 1;
+}
+
+/*# sourceMappingURL=main.component.css.map */

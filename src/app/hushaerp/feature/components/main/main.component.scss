@@ -1,0 +1,41 @@
+.upIcon {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  text-align: center;
+  outline: none;
+  z-index: 100;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #377dff;
+  color: #fff;
+  font-size: 0.75rem;
+  border-radius: 0.3125rem;
+  opacity: 0.5;
+  transition: 0.3s ease-out;
+  i {
+    color: #ffffff;
+  }
+  &:hover {
+    opacity: 1;
+  }
+}
+.loading {
+  position: fixed;
+  z-index: 999;
+  height: 2em;
+  width: 2em;
+  overflow: show;
+  margin: auto;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+.spinner-border {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}

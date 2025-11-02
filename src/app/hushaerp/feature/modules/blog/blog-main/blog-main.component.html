@@ -1,0 +1,13 @@
+<div class="min-vh-60-custom w-100 " *ngIf="blog">
+  <app-post-list [blogData]="blog" [config]="config" (seeMore)="seePost($event)" (perPage)="pageChange($event)">
+  </app-post-list>
+
+</div>
+<div *ngIf="!blog" class=" height-edit-decond w-100 ">
+  <div class="parent-loading">
+    <div class="loader"></div>
+    <p class="text-center mt-2">
+      {{'modules.menu.serverNotFound' | translate}}...
+    </p>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div style="direction: rtl;">
+  <h4> سرویس ها</h4>
+  <div class="space-30"></div>
+  <button class="btn btn-primary btn-default btn-hover btn-lg" routerLink="/panel/services/add-service"> اضافه کردن
+  </button>
+  <div class="space-30"></div>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead class="thead-light">
+        <tr>
+          <th scope="col">شماره </th>
+          <th scope="col"> نام سرویس </th>
+          <th scope="col"> تصویر </th>
+          <th scope="col"> توضیحات </th>
+          <th scope="col"> وضعیت </th>
+          <th scope="col"> شماره منو </th>
+          <th scope="col"> نمایش در سایت </th>
+          <th scope="col"> عملیات
+          </th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataInput">
+        <tr *ngFor="let service of dataInput | paginate:  config">
+          <th scope="row">{{service.id}}</th>
+          <td>{{service.title}}</td>
+          <td>
+            <img style="width: 50px" [src]="service.logo" alt="">
+          </td>
+          <td>{{service.description | slice:0 : 20}}...</td>
+
+          <td>{{getStatus(service.status)}}</td>
+          <td>{{service.menuOrder}}</td>
+          <td>
+            <div class="custom-control custom-switch">
+              <!-- <input type="checkbox" class="form-check-input" [id]="service.id" [checked]="service.siteShow">
+              <label class="form-check-label" [for]="service.id" (click)="ActiveSiteShow(service)">
+                {{service.siteShow}}
+              </label> -->
+              <i *ngIf="service.siteShow" class="fa fa-check text-success"></i>
+              <i *ngIf="!service.siteShow" class="fa fa-times text-danger"></i>
+            </div>
+          </td>
+          <td class="d-flex flex-row">
+            <button (click)="edit(service.id)" class="btn btn-warning mr-0 mr-md-1 mb-2 mx-1"> تغییر </button>
+            <button (click)="delete(service.id)" class="btn btn-danger mr-0  mr-md-1 mb-2 "> حذف </button>
+
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+  <div class="col-lg-10 col-12 mx-auto">
+    <pagination-controls (pageChange)="pageChange($event)" [directionLinks]="true" previousLabel="" nextLabel="">
+    </pagination-controls>
+  </div>
+</div>

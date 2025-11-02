@@ -1,0 +1,14 @@
+<div class="position-relative">
+  <jhi-background></jhi-background>
+  <div class="min-vh-60-custom w-100">
+    <jhi-home
+      [config]="config"
+      [configNews]="configNews"
+      [configAdverb]="configAdverb"
+      [dataProducts]="products$ | async"
+      [dataBlogs]="blogs$ | async"
+      [abouts]="homeAbouts$ | async"
+      [adverbCards]="adverbSwipper$ | async"
+    ></jhi-home>
+  </div>
+</div>
