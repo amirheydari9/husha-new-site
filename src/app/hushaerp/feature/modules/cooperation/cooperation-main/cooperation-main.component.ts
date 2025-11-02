@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {MetaTagService} from '../../../../../shared/service/meta-tag.service';
 import {SEO} from '../../../../../public/seo';
-import {Seo} from '../../../../../shared/model/seo.model';
-
 
 @Component({
     selector: 'app-cooperation-main',
@@ -20,7 +18,7 @@ export class CooperationMainComponent implements OnInit {
   ngOnInit(): void {
   }
   private seo(): void {
-    const seo: Seo = SEO.cooperation;
+    const seo = SEO.cooperation;
     this.metaTagService.setTitle(seo.title);
     this.metaTagService.setDescription(seo.description);
     this.metaTagService.setCanonicalURL(seo.canonical);

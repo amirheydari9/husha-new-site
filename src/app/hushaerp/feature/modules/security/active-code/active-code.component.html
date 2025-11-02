@@ -12,11 +12,11 @@
                         <div class="col-12">
                             <input formControlName="code" class="form-control custom-input-border"
                                 style="background: #F1F1F1;border: none" id="code" placeholder="کد فعالسازی"
-                                [class.is-invalid]="f.code.invalid && isSubmit">
+                                [class.is-invalid]="f['code'].invalid && isSubmit">
 
                             <div class="space-error">
-                                <div *ngIf="f.code.invalid && (f.code.dirty || f.code.touched)" class="text-danger">
-                                    <small *ngIf="f.code.hasError('required')"> {{'Msg.Required' |
+                                <div *ngIf="f['code'].invalid && (f['code'].dirty || f['code'].touched)" class="text-danger">
+                                    <small *ngIf="f['code'].hasError('required')"> {{'Msg.Required' |
                                         translate}}</small>
                                 </div>
                             </div>

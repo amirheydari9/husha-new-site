@@ -19,16 +19,16 @@
                             </label>
                             <div class="input-group" style="border-radius: 10px">
                                 <span class="input-group-text"
-                                    [style.backgroundColor]="(f.mobile.invalid && f.mobile.touched)? '#FF5555' : '#68D9F2'"><i
+                                    [style.backgroundColor]="(f['mobile'].invalid && f['mobile'].touched)? '#FF5555' : '#68D9F2'"><i
                                         class="fas fa-mobile"></i></span>
                                 <input type="text" formControlName="mobile" class="form-control custom-input-border"
                                     id="mobile" style="background: #F1F1F1;border: none" placeholder="شماره تلفن همراه"
-                                    [class.is-invalid]="f.mobile.invalid  && isSubmit">
+                                    [class.is-invalid]="f['mobile'].invalid  && isSubmit">
                             </div>
                             <div class="space-error">
-                                <div *ngIf="f.mobile.invalid && (f.mobile.dirty || f.mobile.touched)"
+                                <div *ngIf="f['mobile'].invalid && (f['mobile'].dirty || f['mobile'].touched)"
                                     class="text-danger">
-                                    <small *ngIf="f.mobile.hasError('required')"> {{'Msg.Required' |
+                                    <small *ngIf="f['mobile'].hasError('required')"> {{'Msg.Required' |
                                         translate}}</small>
                                 </div>
                             </div>

@@ -9,8 +9,8 @@ import { SweetAlert2Service } from '../../../services/sweet-alert2.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Base } from '../../../models/base';
 import { ToastrService } from 'ngx-toastr';
-import { SessionStorageService } from 'ngx-webstorage';
 import {WEB_STORAGE} from '../../../../../public/web-storage';
+import {SessionStorageService} from 'ngx-webstorage';
 
 @Component({
     selector: 'app-cooperation-details',

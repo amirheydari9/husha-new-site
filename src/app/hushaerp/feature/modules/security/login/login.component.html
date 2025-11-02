@@ -9,16 +9,16 @@
           </label>
           <div class="input-group" style="border-radius: 10px">
             <span class="input-group-text"
-              [style.backgroundColor]="(f.username.invalid && f.username.touched)? '#FF5555' : '#68D9F2'"><i
+              [style.backgroundColor]="(f['username'].invalid && f['username'].touched)? '#FF5555' : '#68D9F2'"><i
                 class="fas fa-user"></i></span>
             <input type="text" formControlName="username" class="form-control custom-input-border" id="username"
               style="background: #F1F1F1;border: none" (keyup.enter)="keytab($event)"
               placeholder="{{'modules.login.emailCaption' | translate}}"
-              [class.is-invalid]="f.username.invalid  && isSubmit">
+              [class.is-invalid]="f['username'].invalid  && isSubmit">
           </div>
           <div class="space-error">
-            <div *ngIf="f.username.invalid && f.username.touched" class="text-danger">
-              <small *ngIf="f.username.hasError('required')"> {{'Msg.Required' | translate}}</small>
+            <div *ngIf="f['username'].invalid && f['username'].touched" class="text-danger">
+              <small *ngIf="f['username'].hasError('required')"> {{'Msg.Required' | translate}}</small>
             </div>
           </div>
         </div>
@@ -30,16 +30,16 @@
           </div>
           <div class="input-group " style="border-radius: 10px">
             <span class="input-group-text"
-              [style.backgroundColor]="(f.password.invalid && f.password.touched)? '#FF5555' : '#68D9F2'"><i
+              [style.backgroundColor]="(f['password'].invalid && f['password'].touched)? '#FF5555' : '#68D9F2'"><i
                 class="fas fa-key"></i></span>
             <input type="password" formControlName="password" class="form-control custom-input-border"
               style="background: #F1F1F1;border: none" id="password"
               placeholder="{{'modules.login.passwordCaption' | translate}}"
-              [class.is-invalid]="f.password.invalid && isSubmit">
+              [class.is-invalid]="f['password'].invalid && isSubmit">
           </div>
           <div class="space-error">
-            <div *ngIf="f.password.invalid && f.password.touched" class="text-danger">
-              <small *ngIf="f.password.hasError('required')"> {{'Msg.Required' | translate}} </small>
+            <div *ngIf="f['password'].invalid && f['password'].touched" class="text-danger">
+              <small *ngIf="f['password'].hasError('required')"> {{'Msg.Required' | translate}} </small>
             </div>
           </div>
         </div>
