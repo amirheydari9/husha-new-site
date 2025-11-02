@@ -1,17 +1,18 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectorRef } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Service } from '../../../../feature/models/service';
-import { CategoryServiceService } from '../../../../feature/services/category-service.service';
-import { Category } from '../../../../feature/models/category';
-import { Subscription } from 'rxjs';
-import { Type } from 'src/app/hushaerp/feature/models/type';
-import { DATA } from 'src/app/public/data';
-import { ToastrService } from 'ngx-toastr';
+import {ChangeDetectorRef, Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {Service} from '../../../../feature/models/service';
+import {CategoryServiceService} from '../../../../feature/services/category-service.service';
+import {Category} from '../../../../feature/models/category';
+import {Subscription} from 'rxjs';
+import {ToastrService} from 'ngx-toastr';
+import {DATA} from '../../../../../public/data';
+import {Type} from '../../../../feature/models/type';
+
 @Component({
-    selector: 'jhi-form-service',
-    templateUrl: './form-service.component.html',
-    styles: [],
-    standalone: false
+  selector: 'jhi-form-service',
+  templateUrl: './form-service.component.html',
+  styles: [],
+  standalone: false
 })
 export class FormServiceComponent implements OnInit, OnDestroy {
   ckeConfig: any;
@@ -28,12 +29,13 @@ export class FormServiceComponent implements OnInit, OnDestroy {
   public imageSrc = '';
   subs1!: Subscription;
   subs2!: Subscription;
-  addCustomService = (term: any) => ({ id: term, name: term });
+  addCustomService = (term: any) => ({id: term, name: term});
 
   constructor(private toastrService: ToastrService, private fb: FormBuilder, private categoryService: CategoryServiceService, private changeDetectorRef: ChangeDetectorRef) {
     this.submitButton = new EventEmitter<any>();
     this.backButton = new EventEmitter<any>();
   }
+
   ngOnInit(): void {
     this.getAllCategories();
     this.getAllServiceTypes();
@@ -52,44 +54,55 @@ export class FormServiceComponent implements OnInit, OnDestroy {
       siteShow: [false]
     });
   }
+
   getAllCategories() {
     this.subs1 = this.categoryService.getAllCategories().subscribe(data => {
       this.allCategories = data.response;
     });
   }
+
   getAllServiceTypes() {
     this.subs2 = this.categoryService.getServiceType().subscribe(data => {
       console.log(data);
       this.allServicesTypes = data.response;
     });
   }
+
   getTitle() {
     return this.GroupForm.get('title');
   }
+
   getComment() {
     return this.GroupForm.get('comment');
   }
+
   getLogo() {
     return this.GroupForm.get('img');
   }
+
   // getSiteShow() {
   //   return this.GroupForm.get('keyWords');
   // }
   getStatus() {
     return this.GroupForm.get('status');
   }
+
   getMenuOrder() {
     return this.GroupForm.get('menuOrder');
   }
+
   getSiteShow() {
     return this.GroupForm.get('siteShow');
   }
+
   getServiceCategories() {
     return this.GroupForm.get('categories');
   }
+
   getServiceType() {
     return this.GroupForm.get('serviceType');
   }
+
   appendData() {
     this.emitData.id = this.dataServiceInput?.id || null;
     this.emitData.title = this.getTitle().value;
@@ -107,6 +120,7 @@ export class FormServiceComponent implements OnInit, OnDestroy {
     this.emitData.categories = this.getServiceCategories().value;
     this.emitData.serviceTypeId = this.getServiceType().value;
   }
+
   submit() {
     console.log('submit');
 
@@ -114,9 +128,11 @@ export class FormServiceComponent implements OnInit, OnDestroy {
     console.log(this.emitData);
     this.submitButton.emit(this.emitData);
   }
+
   back() {
     this.backButton.emit();
   }
+
   handleInputChange(e: any) {
     const file = e.dataTransfer ? e.dataTransfer.files[0] : e.target.files[0];
     const pattern = /image-*/;
@@ -128,10 +144,12 @@ export class FormServiceComponent implements OnInit, OnDestroy {
     reader.onload = this._handleReaderLoaded.bind(this);
     reader.readAsDataURL(file);
   }
+
   _handleReaderLoaded(e: any) {
     const reader = e.target;
     this.imageSrc = reader.result;
   }
+
   toDataURL(url: string, callback: any) {
     var xhr = new XMLHttpRequest();
     xhr.onload = () => {
@@ -145,17 +163,19 @@ export class FormServiceComponent implements OnInit, OnDestroy {
     xhr.responseType = 'blob';
     xhr.send();
   }
+
   ngOnDestroy() {
     this.subs1?.unsubscribe();
     this.subs2.unsubscribe();
   }
+
   ngAfterViewInit(): void {
     if (this.dataServiceInput) {
       console.log('this.dataServiceInput 44=', this.dataServiceInput);
       const category: Category[] = this.dataServiceInput.categories as Category[];
       // this.emitData.categories = category.map(({ id }) => id);
 
-      this.selectedIds = category.map(({ id }) => id);
+      this.selectedIds = category.map(({id}) => id);
       console.log(this.selectedIds);
       this.getTitle()!.setValue(this.dataServiceInput.title);
       this.getComment()!.setValue(this.dataServiceInput.description);
@@ -173,12 +193,13 @@ export class FormServiceComponent implements OnInit, OnDestroy {
     }
     this.changeDetectorRef.detectChanges();
   }
+
   addCustomKeywords(name: string) {
     return new Promise((resolve) => {
-      this.categoryService.create({ title: name, isActive: true }).subscribe(data => {
+      this.categoryService.create({title: name, isActive: true}).subscribe(data => {
         console.log(data);
         setTimeout(value => {
-          resolve({ id: data.response.id, title: data.response.title, valid: true });
+          resolve({id: data.response.id, title: data.response.title, valid: true});
         }, 1000);
       }, () => this.toastrService.error('اطلاعات اشتباه است', 'تایید نشد'));
     });

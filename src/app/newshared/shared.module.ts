@@ -1,10 +1,10 @@
 import {NgModule} from '@angular/core';
 import {SharedNewLibsModule} from './shared-libs.module';
-import { AuthGuard } from './guard/auth.guard';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './services/auth.interceptor';
 import { LanguageService } from './services/language.service';
 import { DirectionService } from './services/direction.service';
+import {AuthGuard} from '../core/auth/auth-guard';
 
 @NgModule({
     declarations: [

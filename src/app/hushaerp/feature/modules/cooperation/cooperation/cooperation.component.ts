@@ -6,8 +6,8 @@ import {Router} from '@angular/router';
 import {SweetAlert2Service} from '../../../services/sweet-alert2.service';
 import {Base} from '../../../models/base';
 import {DirectionService} from '../../../services/direction.service';
-import { TokenService } from 'src/app/core/auth/token.service';
-import { environment } from 'src/environments/environment';
+import {environment} from '../../../../../../environments/environment';
+import {TokenService} from '../../../../../core/auth/token.service';
 
 @Component({
     selector: 'app-cooperation',

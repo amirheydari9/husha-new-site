@@ -7,9 +7,9 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CKEditorModule } from 'ckeditor4-angular';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { ClientSharedModule } from 'src/app/shared/shared.module';
 import { WebinarFormComponent } from './webinar-form/webinar-form.component';
-import { DpDatePickerModule } from 'ng2-jalali-date-picker';
+import {ClientSharedModule} from '../../../../shared/shared.module';
+// import { DpDatePickerModule } from 'ng2-jalali-date-picker';
 
 
 @NgModule({
@@ -25,7 +25,7 @@ import { DpDatePickerModule } from 'ng2-jalali-date-picker';
     ReactiveFormsModule,
     CKEditorModule,
     NgSelectModule,
-    DpDatePickerModule
+    // DpDatePickerModule
   ]
 })
 export class WebinarPanelModule { }

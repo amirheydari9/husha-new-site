@@ -1,11 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { TheDocument } from 'src/app/hushaerp/feature/models/document.model';
+// import { TheDocument } from 'src/app/hushaerp/feature/models/document.model';
 import { GuidelinesService } from '../../../../feature/services/guidelines.service';
 import { IResponse } from '../../../../feature/models/response.model';
 import { ToastrService } from 'ngx-toastr';
-import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
+// import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import Swal from 'sweetalert2';
+import {TheDocument} from '../../../../feature/models/document.model';
+import {SweetAlert2Service} from '../../../../feature/services/sweet-alert2.service';
 
 @Component({
     selector: 'app-document',

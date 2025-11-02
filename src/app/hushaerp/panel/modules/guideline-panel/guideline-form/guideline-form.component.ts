@@ -2,15 +2,21 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { forkJoin, Subscription } from 'rxjs';
-import { ServiceType } from 'src/app/hushaerp/feature/models/serviceType';
-import { ServiceService } from 'src/app/hushaerp/feature/services/service.service';
+// import { ServiceType } from 'src/app/hushaerp/feature/models/serviceType';
+// import { ServiceService } from 'src/app/hushaerp/feature/services/service.service';
 import { GuidelinesService } from '../../../../feature/services/guidelines.service';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { IResponse } from '../../../../feature/models/response.model';
-import { ResGuideline } from 'src/app/hushaerp/feature/models/res-guideline.model';
-import { TheDocument } from 'src/app/hushaerp/feature/models/document.model';
-import { ReqGuidelines } from 'src/app/hushaerp/feature/models/req-guidelines.model';
-import { DATA } from 'src/app/public/data';
+import {ReqGuidelines} from '../../../../feature/models/req-guidelines.model';
+import {TheDocument} from '../../../../feature/models/document.model';
+import {DATA} from '../../../../../public/data';
+import {ResGuideline} from '../../../../feature/models/res-guideline.model';
+import {ServiceType} from '../../../../feature/models/serviceType';
+import {ServiceService} from '../../../../feature/services/service.service';
+// import { ResGuideline } from 'src/app/hushaerp/feature/models/res-guideline.model';
+// import { TheDocument } from 'src/app/hushaerp/feature/models/document.model';
+// import { ReqGuidelines } from 'src/app/hushaerp/feature/models/req-guidelines.model';
+// import { DATA } from 'src/app/public/data';
 
 @Component({
     selector: 'app-guideline-form',
@@ -77,7 +83,7 @@ export class GuidelineFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.id = this.activatedRoute.snapshot.params.id;
+    this.id = this.activatedRoute.snapshot.params['id'];
     if (this.id) {
       this.getGuidelinesById();
     }

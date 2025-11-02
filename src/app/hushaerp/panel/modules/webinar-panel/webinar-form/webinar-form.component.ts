@@ -4,16 +4,26 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription, forkJoin } from 'rxjs';
-import { TheDocument } from 'src/app/hushaerp/feature/models/document.model';
-import { ReqWebinar } from 'src/app/hushaerp/feature/models/req-webinar.model';
-import { ResWebinar } from 'src/app/hushaerp/feature/models/res-webinar.model';
-import { IResponse } from 'src/app/hushaerp/feature/models/response.model';
-import { ServiceType } from 'src/app/hushaerp/feature/models/serviceType';
-import { ServiceService } from 'src/app/hushaerp/feature/services/service.service';
-import { WebinarService } from 'src/app/hushaerp/feature/services/webinar.service';
-import { DATA } from 'src/app/public/data';
-import { miladiToJalali, milisecondToJalali } from 'src/app/public/date-time';
-import { SolarDatePickerConfig } from 'src/app/public/solar-datepicker-config';
+import {ServiceType} from '../../../../feature/models/serviceType';
+import {ReqWebinar} from '../../../../feature/models/req-webinar.model';
+import {TheDocument} from '../../../../feature/models/document.model';
+import {DATA} from '../../../../../public/data';
+import {ResWebinar} from '../../../../feature/models/res-webinar.model';
+import {SolarDatePickerConfig} from '../../../../../public/solar-datepicker-config';
+import {WebinarService} from '../../../../feature/services/webinar.service';
+import {ServiceService} from '../../../../feature/services/service.service';
+import {IResponse} from '../../../../feature/models/response.model';
+import {milisecondToJalali} from '../../../../../public/date-time';
+// import { TheDocument } from 'src/app/hushaerp/feature/models/document.model';
+// import { ReqWebinar } from 'src/app/hushaerp/feature/models/req-webinar.model';
+// import { ResWebinar } from 'src/app/hushaerp/feature/models/res-webinar.model';
+// import { IResponse } from 'src/app/hushaerp/feature/models/response.model';
+// import { ServiceType } from 'src/app/hushaerp/feature/models/serviceType';
+// import { ServiceService } from 'src/app/hushaerp/feature/services/service.service';
+// import { WebinarService } from 'src/app/hushaerp/feature/services/webinar.service';
+// import { DATA } from 'src/app/public/data';
+// import { miladiToJalali, milisecondToJalali } from 'src/app/public/date-time';
+// import { SolarDatePickerConfig } from 'src/app/public/solar-datepicker-config';
 
 @Component({
     selector: 'app-webinar-form',
@@ -102,7 +112,7 @@ export class WebinarFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.id = this.activatedRoute.snapshot.params.id;
+    this.id = this.activatedRoute.snapshot.params['id'];
     if (this.id) {
       this.getGuidelinesById();
     }

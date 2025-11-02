@@ -9,9 +9,11 @@ import { LinkService } from './link.service';
   providedIn: 'root'
 })
 export class MetaTagService {
+  link: HTMLLinkElement
   // private metaService: MetaService,
-  constructor(@Inject(DOCUMENT) private document, private titleService: Title, private meta: Meta, private linkService: LinkService) { }
-  link: HTMLLinkElement = this.document.createElement('link');
+  constructor(@Inject(DOCUMENT) private document:Document, private titleService: Title, private meta: Meta, private linkService: LinkService) {
+    this.link = this.document.createElement('link');
+  }
   setCanonicalURL(url: string) { // change current canonical
     this.linkService.addTag({ rel: 'canonical', href: url });
   }

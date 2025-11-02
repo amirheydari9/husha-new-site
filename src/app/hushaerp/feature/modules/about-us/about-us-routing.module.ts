@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import {AboutUsComponent} from 'src/app/hushaerp/feature/modules/about-us/about-us/about-us.component';
+import {AboutUsComponent} from './about-us/about-us.component';
 
 const routes: Routes = [
   {path: '' , component: AboutUsComponent}

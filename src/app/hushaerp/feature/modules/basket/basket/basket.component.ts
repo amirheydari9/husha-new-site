@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angu
 import { DirectionService } from '../../../services/direction.service';
 import { Shop } from '../../../models/shop.';
 import { Subscription } from 'rxjs';
-import { environment } from 'src/environments/environment';
+import {environment} from '../../../../../../environments/environment';
 
 @Component({
     selector: 'jhi-basket',

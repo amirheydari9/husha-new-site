@@ -1,11 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { ResGuideline } from '../../models/res-guideline.model';
 import { GuidelinesService } from '../../services/guidelines.service';
-import { environment } from 'src/environments/environment';
+// import { environment } from 'src/environments/environment';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Seo } from 'src/app/shared/model/seo.model';
-import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
-import { SEO } from 'src/app/public/seo';
+import {environment} from '../../../../../environments/environment';
+import {MetaTagService} from '../../../../shared/service/meta-tag.service';
+import {SEO} from '../../../../public/seo';
+import {Seo} from '../../../../shared/model/seo.model';
+// import { Seo } from 'src/app/shared/model/seo.model';
+// import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
+// import { SEO } from 'src/app/public/seo';
 
 @Component({
     selector: 'app-guideline',
@@ -30,7 +34,7 @@ export class GuidelineComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.serviceId = this.activatedRoute.snapshot.queryParams.serviceId;
+    this.serviceId = this.activatedRoute.snapshot.queryParams['serviceId'];
     this.getData(this.config.currentPage, this.config.itemsPerPage);
   }
   pageChange(newPage: number) {

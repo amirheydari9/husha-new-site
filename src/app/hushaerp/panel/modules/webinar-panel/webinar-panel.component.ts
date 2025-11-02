@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
-import { ResWebinar } from 'src/app/hushaerp/feature/models/res-webinar.model';
-import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
-import { WebinarService } from 'src/app/hushaerp/feature/services/webinar.service';
-import { DATA } from 'src/app/public/data';
+import {ResWebinar} from '../../../feature/models/res-webinar.model';
+import {DATA} from '../../../../public/data';
+import {WebinarService} from '../../../feature/services/webinar.service';
+import {SweetAlert2Service} from '../../../feature/services/sweet-alert2.service';
 
 @Component({
     selector: 'app-webinar-panel',
@@ -34,8 +34,8 @@ export class WebinarPanelComponent implements OnInit {
     };
     this.sub3 = route.queryParams.subscribe(
       params => {
-        this.config.currentPage = params.page ? params.page : 1;
-        this.config.itemsPerPage = params.size ? params.size : this.config.itemsPerPage;
+        this.config.currentPage = params['page'] ? params['page'] : 1;
+        this.config.itemsPerPage = params['size'] ? params['size'] : this.config.itemsPerPage;
       });
   }
 

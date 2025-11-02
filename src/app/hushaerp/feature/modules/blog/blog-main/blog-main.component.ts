@@ -4,10 +4,14 @@ import { Blog } from '../../../models/blog';
 import { BlogService } from '../../../services/blog.service';
 import { Subscription } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
-import { Seo } from 'src/app/shared/model/seo.model';
-import { TranslationService } from 'src/app/shared/service/translation.service';
-import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
-import { SEO } from 'src/app/public/seo';
+import {TranslationService} from '../../../../../shared/service/translation.service';
+import {MetaTagService} from '../../../../../shared/service/meta-tag.service';
+import {Seo} from '../../../../../shared/model/seo.model';
+import {SEO} from '../../../../../public/seo';
+// import { Seo } from 'src/app/shared/model/seo.model';
+// import { TranslationService } from 'src/app/shared/service/translation.service';
+// import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
+// import { SEO } from 'src/app/public/seo';
 
 @Component({
     selector: 'jhi-blog-main',
@@ -33,8 +37,8 @@ export class BlogMainComponent implements OnInit, OnDestroy {
     };
     this.subs2 = route.queryParams.subscribe(
       params => {
-        this.config.currentPage = params.page ? params.page : 1;
-        this.config.itemsPerPage = params.size ? params.size : this.config.itemsPerPage;
+        this.config.currentPage = params['page'] ? params['page'] : 1;
+        this.config.itemsPerPage = params['size'] ? params['size'] : this.config.itemsPerPage;
       });
   }
 

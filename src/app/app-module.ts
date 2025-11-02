@@ -1,4 +1,4 @@
-import {Injectable, NgModule, provideBrowserGlobalErrorListeners} from '@angular/core';
+import {CUSTOM_ELEMENTS_SCHEMA, Injectable, NgModule, provideBrowserGlobalErrorListeners} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 
 import {AppRoutingModule} from './app-routing-module';
@@ -68,7 +68,8 @@ export class JsonFileLoader implements TranslateLoader {
       }
     })
   ],
-  bootstrap: [App]
+  bootstrap: [App],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule {
 }

@@ -1,11 +1,11 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
 import { ServiceService } from '../../../../feature/services/service.service';
 import { ServiceType } from '../../../../feature/models/serviceType';
 import { Subscription } from 'rxjs';
-import { DATA } from 'src/app/public/data';
+import {DATA} from '../../../../../public/data';
+import {SweetAlert2Service} from '../../../../feature/services/sweet-alert2.service';
 
 
 @Component({
@@ -35,8 +35,8 @@ export class ServicesPanelComponent implements OnInit, OnDestroy {
     };
     route.queryParams.subscribe(
       params => {
-        this.config.currentPage = params.page ? params.page : 1;
-        this.config.itemsPerPage = params.size ? params.size : this.config.itemsPerPage;
+        this.config.currentPage = params['page'] ? params['page'] : 1;
+        this.config.itemsPerPage = params['size'] ? params['size'] : this.config.itemsPerPage;
       });
   }
   ngOnInit(): void {

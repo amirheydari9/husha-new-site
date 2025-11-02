@@ -1,11 +1,13 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
+// import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
 import {BlogService} from '../../../../feature/services/blog.service';
 import {Blog} from '../../../../feature/models/blog';
 import {Subscription} from 'rxjs';
-import { DATA } from 'src/app/public/data';
+import {DATA} from '../../../../../public/data';
+import {SweetAlert2Service} from '../../../../feature/services/sweet-alert2.service';
+// import { DATA } from 'src/app/public/data';
 
 @Component({
     selector: 'jhi-blog-panel',
@@ -31,8 +33,8 @@ export class BlogPanelComponent implements OnInit , OnDestroy{
       totalItems: 0
     };
     this.sub3 = route.queryParams.subscribe(
-        params => { this.config.currentPage = params.page ? params.page : 1;
-                    this.config.itemsPerPage = params.size ? params.size : this.config.itemsPerPage ;
+        params => { this.config.currentPage = params['page'] ? params['page'] : 1;
+                    this.config.itemsPerPage = params['size'] ? params['size'] : this.config.itemsPerPage ;
         });
   }
 

@@ -5,10 +5,10 @@ import {TranslateService} from '@ngx-translate/core';
 import {Base} from '../../../models/base';
 import {DirectionService} from '../../../services/direction.service';
 import {ShopingCardService} from '../../../services/shoping-card.service';
-import {LanguageService } from 'src/app/hushaerp/feature/services/language.service';
 import {ServiceType} from '../../../models/serviceType';
 import {ServiceService} from '../../../services/service.service';
 import {Subscription} from 'rxjs';
+import {LanguageService} from '../../../services/language.service';
 
 @Component({
     selector: 'jhi-cloud-service-details-main',

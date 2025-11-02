@@ -4,8 +4,10 @@ import { SweetAlert2Service } from '../../services/sweet-alert2.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { Base } from '../../models/base';
-import { TokenService } from 'src/app/core/auth/token.service';
-import { environment } from 'src/environments/environment';
+import {environment} from '../../../../../environments/environment';
+import {TokenService} from '../../../../core/auth/token.service';
+// import { TokenService } from 'src/app/core/auth/token.service';
+// import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'jhi-footer',

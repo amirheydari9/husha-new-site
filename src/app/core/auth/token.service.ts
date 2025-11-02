@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { SessionStorageService } from 'ngx-webstorage';
-import { WEB_STORAGE } from 'src/app/public/web-storage';
+import {WEB_STORAGE} from '../../public/web-storage';
 const ACCESS_TOKEN = WEB_STORAGE.ACCESS_TOKEN;
 const REFRESH_TOKEN = WEB_STORAGE.REFRESH_TOKEN;
 

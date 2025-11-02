@@ -1,4 +1,4 @@
-import { IProvince } from 'src/app/shared/model//province.model';
+import {IProvince} from './province.model';
 
 export interface ICity {
     id?: number;

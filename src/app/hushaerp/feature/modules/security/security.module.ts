@@ -6,8 +6,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { LoginMainComponent } from './login-main/login-main.component';
 import { LoginComponent } from './login/login.component';
-import { MobileLoginComponent } from './mobile-login/mobile-login.component';
 import { ActiveCodeComponent } from './active-code/active-code.component';
+import {MobileLoginComponent} from './mobile-login/mobile-login.component';
 
 @NgModule({
   declarations: [LoginMainComponent, LoginComponent, MobileLoginComponent, ActiveCodeComponent],

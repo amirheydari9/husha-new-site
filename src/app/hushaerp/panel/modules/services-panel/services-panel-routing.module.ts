@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import {AddServiceComponent} from './add-service/add-service.component';
 import {EditServiceComponent} from './edit-service/edit-service.component';
-import { ServicesPanelComponent } from 'src/app/hushaerp/panel/modules/services-panel/services-panel/services-panel.component';
+import {ServicesPanelComponent} from './services-panel/services-panel.component';
 
 const routes: Routes = [
   {path: '' , component: ServicesPanelComponent},

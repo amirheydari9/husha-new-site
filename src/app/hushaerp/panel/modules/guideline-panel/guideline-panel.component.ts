@@ -2,10 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
-import { ResGuideline } from 'src/app/hushaerp/feature/models/res-guideline.model';
-import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
-import { DATA } from 'src/app/public/data';
+// import { ResGuideline } from 'src/app/hushaerp/feature/models/res-guideline.model';
+// import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
+// import { DATA } from 'src/app/public/data';
 import { GuidelinesService } from '../../../feature/services/guidelines.service';
+import {ResGuideline} from '../../../feature/models/res-guideline.model';
+import {DATA} from '../../../../public/data';
+import {SweetAlert2Service} from '../../../feature/services/sweet-alert2.service';
 
 @Component({
     selector: 'app-guideline-panel',
@@ -34,8 +37,8 @@ export class GuidelinePanelComponent implements OnInit {
     };
     this.sub3 = route.queryParams.subscribe(
       params => {
-        this.config.currentPage = params.page ? params.page : 1;
-        this.config.itemsPerPage = params.size ? params.size : this.config.itemsPerPage;
+        this.config.currentPage = params['page'] ? params['page'] : 1;
+        this.config.itemsPerPage = params['size'] ? params['size'] : this.config.itemsPerPage;
       });
   }
 
@@ -70,7 +73,7 @@ export class GuidelinePanelComponent implements OnInit {
       cancelButtonText: 'خیر'
     }).then((result: any) => {
       if (result.value) {
-       this.guidelinesService.removeGuideline(id).subscribe(() => { 
+       this.guidelinesService.removeGuideline(id).subscribe(() => {
           this.toastrService.success('اطلاعات حذف شد', 'تایید');
           this.loadData(this.config.currentPage, this.config.itemsPerPage);
         }, () => this.toastrService.error('اطلاعات اشتباه است', 'تایید نشد'));

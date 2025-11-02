@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { AuthGuard } from 'src/app/core/auth/auth-guard';
 import { MainComponent } from './components/main/main.component';
 import { WebinarPanelModule } from './modules/webinar-panel/webinar-panel.module';
+import {AuthGuard} from '../../core/auth/auth-guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'services', pathMatch: 'full' },

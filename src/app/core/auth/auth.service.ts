@@ -2,10 +2,12 @@ import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
-import { ReqRegisterOrLogin } from 'src/app/shared/service/req-register-or-login.model';
-import { environment } from 'src/environments/environment';
+// import { ReqRegisterOrLogin } from 'src/app/shared/service/req-register-or-login.model';
+// import { environment } from 'src/environments/environment';
 import { User } from '../user/user.model';
 import { TokenService } from './token.service';
+import {environment} from '../../../environments/environment';
+import {ReqRegisterOrLogin} from '../../shared/service/req-register-or-login.model';
 const API_URL = environment.SERVER_API_URL + 'sso/';
 const HTTP_OPTIONS = {
   headers: new HttpHeaders({

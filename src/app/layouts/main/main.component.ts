@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {Router, ActivatedRouteSnapshot, NavigationEnd} from '@angular/router';
 
 import {Title} from '@angular/platform-browser';
-import {DirectionService} from 'src/app/newshared/services/direction.service';
 import {TranslateService} from '@ngx-translate/core';
 
 @Component({

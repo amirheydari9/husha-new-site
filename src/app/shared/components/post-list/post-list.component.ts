@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angu
 import { Blog } from '../../../hushaerp/feature/models/blog';
 import { Subscription } from 'rxjs';
 import { DirectionService } from '../../../hushaerp/feature/services/direction.service';
-import { environment } from 'src/environments/environment';
+import {environment} from '../../../../environments/environment';
 
 @Component({
     selector: 'app-post-list',

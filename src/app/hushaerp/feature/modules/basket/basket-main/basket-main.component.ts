@@ -4,9 +4,12 @@ import { Router } from '@angular/router';
 import { SweetAlert2Service } from '../../../services/sweet-alert2.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
-import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
-import { Seo } from 'src/app/shared/model/seo.model';
-import { SEO } from 'src/app/public/seo';
+import {MetaTagService} from '../../../../../shared/service/meta-tag.service';
+import {Seo} from '../../../../../shared/model/seo.model';
+import {SEO} from '../../../../../public/seo';
+// import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
+// import { Seo } from 'src/app/shared/model/seo.model';
+// import { SEO } from 'src/app/public/seo';
 
 @Component({
     selector: 'jhi-basket-main',

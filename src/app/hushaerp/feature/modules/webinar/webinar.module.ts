@@ -1,12 +1,12 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
 
-import { WebinarRoutingModule } from './webinar-routing.module';
-import { WebinarComponent } from './webinar.component';
-import { WebinarDetailsComponent } from './webinar-details/webinar-details.component';
-import { TranslateModule } from '@ngx-translate/core';
-import { NgxPaginationModule } from 'ngx-pagination';
-import { ClientSharedModule } from 'src/app/shared/shared.module';
+import {WebinarRoutingModule} from './webinar-routing.module';
+import {WebinarComponent} from './webinar.component';
+import {WebinarDetailsComponent} from './webinar-details/webinar-details.component';
+import {NgxPaginationModule} from 'ngx-pagination';
+import {ClientSharedModule} from '../../../../shared/shared.module';
+import {TranslateModule} from '@ngx-translate/core';
 
 
 @NgModule({
@@ -19,7 +19,8 @@ import { ClientSharedModule } from 'src/app/shared/shared.module';
     WebinarRoutingModule,
     ClientSharedModule,
     NgxPaginationModule,
-    TranslateModule
+    TranslateModule,
   ]
 })
-export class WebinarModule { }
+export class WebinarModule {
+}

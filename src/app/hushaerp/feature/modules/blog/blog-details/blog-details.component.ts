@@ -3,9 +3,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Blog } from '../../../models/blog';
 import { BlogService } from '../../../services/blog.service';
 import { Subscription } from 'rxjs';
-import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
-import { Seo } from 'src/app/shared/model/seo.model';
-import { SEO } from 'src/app/public/seo';
+import {MetaTagService} from '../../../../../shared/service/meta-tag.service';
+import {Seo} from '../../../../../shared/model/seo.model';
+import {SEO} from '../../../../../public/seo';
+// import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
+// import { Seo } from 'src/app/shared/model/seo.model';
+// import { SEO } from 'src/app/public/seo';
 
 @Component({
     selector: 'jhi-blog-details',

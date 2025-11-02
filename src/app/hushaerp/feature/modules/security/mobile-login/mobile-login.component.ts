@@ -3,8 +3,10 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { SessionStorageService } from 'ngx-webstorage';
-import { AuthService } from 'src/app/core/auth/auth.service';
-import { WEB_STORAGE } from 'src/app/public/web-storage';
+import {AuthService} from '../../../../../core/auth/auth.service';
+import {WEB_STORAGE} from '../../../../../public/web-storage';
+// import { AuthService } from 'src/app/core/auth/auth.service';
+// import { WEB_STORAGE } from 'src/app/public/web-storage';
 
 @Component({
     selector: 'app-mobile-login',
@@ -55,7 +57,7 @@ export class MobileLoginComponent implements OnInit {
     });
   }
   go() {
-    this.sessionStorageService.store(WEB_STORAGE.MOBILE, this.f.mobile.value);
+    this.sessionStorageService.store(WEB_STORAGE.MOBILE, this.f['mobile'].value);
     this.router.navigate(['/signin/active-code']);
 
   }

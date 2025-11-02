@@ -2,10 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
-import { Questions } from 'src/app/hushaerp/feature/models/questions';
-import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
-import { DATA } from 'src/app/public/data';
+// import { Questions } from 'src/app/hushaerp/feature/models/questions';
+// import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
+// import { DATA } from 'src/app/public/data';
 import { QuestionsService } from '../../../feature/services/questions.service';
+import {Questions} from '../../../feature/models/questions';
+import {DATA} from '../../../../public/data';
+import {SweetAlert2Service} from '../../../feature/services/sweet-alert2.service';
 
 @Component({
     selector: 'app-question-panel',
@@ -33,8 +36,8 @@ export class QuestionPanelComponent implements OnInit {
     };
     this.sub3 = route.queryParams.subscribe(
       params => {
-        this.config.currentPage = params.page ? params.page : 1;
-        this.config.itemsPerPage = params.size ? params.size : this.config.itemsPerPage;
+        this.config.currentPage = params['page'] ? params['page'] : 1;
+        this.config.itemsPerPage = params['size'] ? params['size'] : this.config.itemsPerPage;
       });
   }
 
