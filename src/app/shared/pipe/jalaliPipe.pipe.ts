@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { milisecondToJalali, milisecondToJalaliDT } from 'src/app/public/date-time';
+import {milisecondToJalali, milisecondToJalaliDT} from '../../public/date-time';
 @Pipe({
     name: 'jalali',
     standalone: false

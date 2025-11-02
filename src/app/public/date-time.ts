@@ -1,6 +1,6 @@
 // const moment = require('moment');
 
-import * as moment from "moment";
+import moment from "moment";
 
 export function miladiToJalali(miladiDate: string): string {
   if (!miladiDate) {

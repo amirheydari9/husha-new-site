@@ -7,11 +7,12 @@ import {FeatureModule} from '../../feature.module';
 
 @NgModule({
   declarations: [AboutUsComponent],
-    imports: [
-        CommonModule,
-        AboutUsRoutingModule,
-      FeatureModule,
-        ClientSharedModule
-    ]
+  imports: [
+    CommonModule,
+    AboutUsRoutingModule,
+    FeatureModule,
+    ClientSharedModule
+  ]
 })
-export class AboutUsModule { }
+export class AboutUsModule {
+}

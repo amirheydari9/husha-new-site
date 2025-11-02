@@ -20,18 +20,10 @@ import {SEO} from '../../../../../public/seo';
     standalone: false
 })
 export class HomeMainComponent implements OnInit {
-  products$ = this.productService
-    .show(0, 100)
-    .pipe(map((data) => data.response));
-  blogs$ = this.blogService
-    .getAllForShow(0, 10)
-    .pipe(map((data) => data.body.response));
-  homeAbouts$ = this.translateService
-    .get('modules.home.cards')
-    .pipe(map((data) => [...data]));
-  adverbSwipper$ = this.translateService
-    .get('modules.adverb')
-    .pipe(map((data) => [...data]));
+  products$:any;
+  blogs$:any;
+  homeAbouts$:any;
+  adverbSwipper$:any;
   changeLang: boolean;
   config: SwiperOptions = {
     pagination: { el: '.swiper-pagination', clickable: true },
@@ -115,6 +107,18 @@ export class HomeMainComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.products$ = this.productService
+      .show(0, 100)
+      .pipe(map((data) => data.response));
+    this.blogs$ = this.blogService
+      .getAllForShow(0, 10)
+      .pipe(map((data) => data.body.response));
+    this.homeAbouts$ = this.translateService
+      .get('modules.home.cards')
+      .pipe(map((data) => [...data]));
+    this.adverbSwipper$ = this.translateService
+      .get('modules.adverb')
+      .pipe(map((data) => [...data]));
     // const data = this.activatedRoute.snapshot.data.homeData;
     // if (data) {
     //   if (!data[0].error) {

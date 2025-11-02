@@ -1,10 +1,10 @@
 import { HttpParams, HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { environment } from 'src/environments/environment';
 import { ReqGuidelines } from '../models/req-guidelines.model';
 import { TheDocument } from '../models/document.model';
 import { ResGuideline } from '../models/res-guideline.model';
+import {environment} from '../../../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })

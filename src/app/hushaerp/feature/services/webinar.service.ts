@@ -2,9 +2,9 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { ResWebinar } from '../models/res-webinar.model';
-import { environment } from 'src/environments/environment';
 import { ReqWebinar } from '../models/req-webinar.model';
 import { TheDocument } from '../models/document.model';
+import {environment} from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
