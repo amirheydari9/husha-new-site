@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import {CooperationMainComponent} from './cooperation-main/cooperation-main.component';
 import {CooperationDetailsComponent} from './cooperation-details/cooperation-details.component';
-import { AuthGuard } from 'src/app/core/auth/auth-guard';
+import {AuthGuard} from '../../../../core/auth/auth-guard';
 
 const routes: Routes = [
   {path: '' , component: CooperationMainComponent},

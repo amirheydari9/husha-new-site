@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { SEO } from 'src/app/public/seo';
-import { Seo } from 'src/app/shared/model/seo.model';
-import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
+import {MetaTagService} from '../../../../../shared/service/meta-tag.service';
+import {SEO} from '../../../../../public/seo';
+import {Seo} from '../../../../../shared/model/seo.model';
+
 
 @Component({
     selector: 'app-cooperation-main',
