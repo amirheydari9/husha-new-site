@@ -3,11 +3,11 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { SessionStorageService } from 'ngx-webstorage';
 import { Subscription } from 'rxjs';
-import { AuthService } from 'src/app/core/auth/auth.service';
-import { User } from 'src/app/core/user/user.model';
-import { UserService } from 'src/app/core/user/user.service';
-import { DirectionService } from 'src/app/newshared/services/direction.service';
-import { WEB_STORAGE } from 'src/app/public/web-storage';
+import {UserService} from '../../../../../core/user/user.service';
+import {AuthService} from '../../../../../core/auth/auth.service';
+import {DirectionService} from '../../../services/direction.service';
+import {WEB_STORAGE} from '../../../../../public/web-storage';
+import {User} from '../../../../../core/user/user.model';
 
 @Component({
     selector: 'app-active-code',
@@ -48,7 +48,7 @@ export class ActiveCodeComponent implements OnInit {
     const mobile = this.sessionStorageService.retrieve(WEB_STORAGE.MOBILE);
     const userData = new User();
     userData.username = mobile;
-    userData.password = this.f.code.value;
+    userData.password = this.f['code'].value;
     this.isSubmit = true;
     this.authService.login(
       userData

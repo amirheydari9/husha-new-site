@@ -2,11 +2,16 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { SessionStorageService } from 'ngx-webstorage';
-import { WEB_STORAGE } from 'src/app/public/web-storage';
-import { TokenService } from 'src/app/core/auth/token.service';
-import { AuthService } from 'src/app/core/auth/auth.service';
-import { UserService } from 'src/app/core/user/user.service';
-import { environment } from 'src/environments/environment';
+import {environment} from '../../../../../environments/environment';
+import {TokenService} from '../../../../core/auth/token.service';
+import {AuthService} from '../../../../core/auth/auth.service';
+import {UserService} from '../../../../core/user/user.service';
+import {WEB_STORAGE} from '../../../../public/web-storage';
+// import { WEB_STORAGE } from 'src/app/public/web-storage';
+// import { TokenService } from 'src/app/core/auth/token.service';
+// import { AuthService } from 'src/app/core/auth/auth.service';
+// import { UserService } from 'src/app/core/user/user.service';
+// import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'jhi-navbar',
@@ -21,7 +26,7 @@ export class NavbarComponent implements OnInit {
   @Output() changeDirection = new EventEmitter<any>();
   menuList: Array<any>;
   ls = WEB_STORAGE;
-  userName: string = this.sessionStorageService.retrieve(this.ls.ACCOUNT_NAME);
+  userName: string = '';
   blueBackground: boolean;
   gradiantBackground: boolean;
   whiteMenu: boolean = false;
@@ -36,6 +41,7 @@ export class NavbarComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.userName = this.sessionStorageService.retrieve(this.ls.ACCOUNT_NAME);
     this.href = this.router.url;
     this.changeBackground(this.href);
     this.getSideNavbar();

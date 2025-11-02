@@ -5,11 +5,15 @@ import { combineLatest, Subscription } from 'rxjs';
 import { distinctUntilChanged, filter } from 'rxjs/operators';
 import { Shop } from '../../../models/shop.';
 import { Router } from '@angular/router';
-import { LanguageService } from 'src/app/hushaerp/feature/services/language.service';
+// import { LanguageService } from 'src/app/hushaerp/feature/services/language.service';
 import { Service } from '../../../models/service';
-import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
-import { Seo } from 'src/app/shared/model/seo.model';
-import { SEO } from 'src/app/public/seo';
+import {MetaTagService} from '../../../../../shared/service/meta-tag.service';
+import {LanguageService} from '../../../services/language.service';
+import {Seo} from '../../../../../shared/model/seo.model';
+import {SEO} from '../../../../../public/seo';
+// import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
+// import { Seo } from 'src/app/shared/model/seo.model';
+// import { SEO } from 'src/app/public/seo';
 
 @Component({
     selector: 'jhi-cloud-service-details',

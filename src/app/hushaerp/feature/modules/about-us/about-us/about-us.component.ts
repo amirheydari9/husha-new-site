@@ -2,10 +2,14 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
 import { DirectionService } from '../../../services/direction.service';
 import { HttpClient } from '@angular/common/http';
-import { Seo } from 'src/app/shared/model/seo.model';
-import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
-import { SEO } from 'src/app/public/seo';
-import { environment } from 'src/environments/environment';
+import {environment} from '../../../../../../environments/environment';
+import {MetaTagService} from '../../../../../shared/service/meta-tag.service';
+import {Seo} from '../../../../../shared/model/seo.model';
+import {SEO} from '../../../../../public/seo';
+// import { Seo } from 'src/app/shared/model/seo.model';
+// import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
+// import { SEO } from 'src/app/public/seo';
+// import { environment } from 'src/environments/environment';
 interface Data {
   title: string;
   desc: string;

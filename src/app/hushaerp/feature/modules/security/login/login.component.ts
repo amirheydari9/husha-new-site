@@ -2,10 +2,10 @@ import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { SessionStorageService } from 'ngx-webstorage';
-import { AuthService } from 'src/app/core/auth/auth.service';
-import { User } from 'src/app/core/user/user.model';
-import { UserService } from 'src/app/core/user/user.service';
-import { DirectionService } from 'src/app/newshared/services/direction.service';
+import {DirectionService} from '../../../services/direction.service';
+import {UserService} from '../../../../../core/user/user.service';
+import {AuthService} from '../../../../../core/auth/auth.service';
+
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',

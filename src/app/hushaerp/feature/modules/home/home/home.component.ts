@@ -3,11 +3,11 @@ import { Home } from '../../../models/home';
 import AOS from 'aos';
 import { DirectionService } from '../../../services/direction.service';
 import { Router } from '@angular/router';
-import { SweetAlert2Service } from 'src/app/hushaerp/feature/services/sweet-alert2.service';
 import { ServiceType } from '../../../models/serviceType';
 import { Blog } from '../../../models/blog';
 import { Subscription } from 'rxjs';
-import { environment } from 'src/environments/environment';
+import {environment} from '../../../../../../environments/environment';
+import {SweetAlert2Service} from '../../../services/sweet-alert2.service';
 
 @Component({
     selector: 'jhi-home',

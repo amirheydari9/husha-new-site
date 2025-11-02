@@ -3,12 +3,16 @@ import { Router } from '@angular/router';
 import { ServiceService } from '../../../services/service.service';
 import { Subscription } from 'rxjs';
 import { DirectionService } from '../../../services/direction.service';
-import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
-import { Seo } from 'src/app/shared/model/seo.model';
-import { SEO } from 'src/app/public/seo';
-import { environment } from 'src/environments/environment';
+// import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
+// import { Seo } from 'src/app/shared/model/seo.model';
+// import { SEO } from 'src/app/public/seo';
+// import { environment } from 'src/environments/environment';
 import { IResponse } from '../../../models/response.model';
 import { FilterOptService } from '../../../models/filter-opt-service.model';
+import {environment} from '../../../../../../environments/environment';
+import {MetaTagService} from '../../../../../shared/service/meta-tag.service';
+import {Seo} from '../../../../../shared/model/seo.model';
+import {SEO} from '../../../../../public/seo';
 @Component({
     selector: 'jhi-cloud-service-main',
     templateUrl: './cloud-service-main.component.html',

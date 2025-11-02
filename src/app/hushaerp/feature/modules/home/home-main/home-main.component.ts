@@ -1,13 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { SwiperOptions } from 'swiper';
 import { TranslateService } from '@ngx-translate/core';
-import { LanguageService } from 'src/app/hushaerp/feature/services/language.service';
+// import { LanguageService } from 'src/app/hushaerp/feature/services/language.service';
 import { ServiceService } from '../../../services/service.service';
 import { BlogService } from '../../../services/blog.service';
-import { Seo } from 'src/app/shared/model/seo.model';
-import { SEO } from 'src/app/public/seo';
-import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
+// import { Seo } from 'src/app/shared/model/seo.model';
+// import { SEO } from 'src/app/public/seo';
+// import { MetaTagService } from 'src/app/shared/service/meta-tag.service';
 import { map } from 'rxjs/operators';
+import {MetaTagService} from '../../../../../shared/service/meta-tag.service';
+import {LanguageService} from '../../../services/language.service';
+import {Seo} from '../../../../../shared/model/seo.model';
+import {SEO} from '../../../../../public/seo';
 
 @Component({
     selector: 'jhi-home-main',

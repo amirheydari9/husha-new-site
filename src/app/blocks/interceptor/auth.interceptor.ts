@@ -1,11 +1,11 @@
 import { throwError } from 'rxjs';
 import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpErrorResponse, HttpResponse } from '@angular/common/http';
-import { environment } from 'src/environments/environment';
 import { Router } from '@angular/router';
 import { map, catchError, tap } from 'rxjs/operators';
-import { AuthService } from 'src/app/core/auth/auth.service';
-import { TokenService } from 'src/app/core/auth/token.service';
 import { Inject, Injectable } from '@angular/core';
+import {TokenService} from '../../core/auth/token.service';
+import {AuthService} from '../../core/auth/auth.service';
+import {environment} from '../../../environments/environment';
 
 @Injectable({
     providedIn: 'root'

@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { DirectionService } from 'src/app/newshared/services/direction.service';
-import { environment } from 'src/environments/environment';
+import {environment} from '../../../../../../environments/environment';
+import {DirectionService} from '../../../services/direction.service';
 // import $ from 'jquery';
 @Component({
     selector: 'app-login-main',
