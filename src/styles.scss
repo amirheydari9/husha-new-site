@@ -2,17 +2,17 @@
 /* You can add global styles to this file, and also import other style files */
 
 // Import styles
-@import "src/assets/style/_bootstrap-variables.scss";
+@import "assets/style/_bootstrap-variables.scss";
 @import "bootstrap/scss/mixins.scss";
-@import "src/assets/style/all.scss";
-@import "src/assets/style/unility.scss";
+@import "assets/style/all.scss";
+@import "assets/style/unility.scss";
 // @import "@sweetalert2/theme-bootstrap-4/bootstrap-4.scss";
 //@import "swiper/css/swiper.min.css";
 @import "ngx-toastr/toastr.css";
 // @import "sweetalert2/dist/sweetalert2.min.css";
 @import "@ng-select/ng-select/themes/default.theme.css";
 @import "aos/dist/aos.css";
-@import "src/assets/style/custom.scss";
+@import "assets/style/custom.scss";
 [dir="rtl"] .ml-auto,
 [dir="rtl"] .mx-auto {
   margin-right: auto !important;
