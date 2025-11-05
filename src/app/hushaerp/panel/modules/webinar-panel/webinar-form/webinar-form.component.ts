@@ -9,7 +9,7 @@ import {ReqWebinar} from '../../../../feature/models/req-webinar.model';
 import {TheDocument} from '../../../../feature/models/document.model';
 import {DATA} from '../../../../../public/data';
 import {ResWebinar} from '../../../../feature/models/res-webinar.model';
-import {SolarDatePickerConfig} from '../../../../../public/solar-datepicker-config';
+// import {SolarDatePickerConfig} from '../../../../../public/solar-datepicker-config';
 import {WebinarService} from '../../../../feature/services/webinar.service';
 import {ServiceService} from '../../../../feature/services/service.service';
 import {IResponse} from '../../../../feature/models/response.model';
@@ -89,7 +89,7 @@ export class WebinarFormComponent implements OnInit {
   }
   startDate_: string;
   endDate_: string;
-  solardateConfig = SolarDatePickerConfig();
+  // solardateConfig = SolarDatePickerConfig();
   constructor(private formBuilder: FormBuilder,
     private webinarService: WebinarService,
     private bizServicesService: ServiceService,

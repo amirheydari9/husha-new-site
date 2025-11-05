@@ -77,26 +77,26 @@
             </div>
             <!-- end serviceId -->
             <!-- start startDate-->
-            <div class="form-group">
-                <label> تاریخ شروع </label>
-                <input type="text" class="form-control rtl" [(ngModel)]="startDate_" [ngModelOptions]="{standalone: true}"
-                    [dpDayPicker]="solardateConfig" theme="dp-material" [minLength]="10" [maxLength]="10" mode="daytime"
-                    (onChange)="onDateChanged($event,'startDate')" />
-                <small *ngIf="startDate.hasError('required') && startDate.touched" class="form-text text-danger"> پر
-                    کردن
-                    فیلد اجباری می باشد.</small>
-            </div>
+<!--            <div class="form-group">-->
+<!--                <label> تاریخ شروع </label>-->
+<!--                <input type="text" class="form-control rtl" [(ngModel)]="startDate_" [ngModelOptions]="{standalone: true}"-->
+<!--                    [dpDayPicker]="solardateConfig" theme="dp-material" [minLength]="10" [maxLength]="10" mode="daytime"-->
+<!--                    (onChange)="onDateChanged($event,'startDate')" />-->
+<!--                <small *ngIf="startDate.hasError('required') && startDate.touched" class="form-text text-danger"> پر-->
+<!--                    کردن-->
+<!--                    فیلد اجباری می باشد.</small>-->
+<!--            </div>-->
             <!-- end startDate-->
             <!-- start endDate-->
-            <div class="form-group">
-                <label> تاریخ پایان </label>
-                <input type="text" class="form-control rtl" [(ngModel)]="endDate_" [ngModelOptions]="{standalone: true}"
-                    [dpDayPicker]="solardateConfig" theme="dp-material" [minLength]="10" [maxLength]="10" mode="daytime"
-                    (onChange)="onDateChanged($event,'endDate')" />
-                <small *ngIf="endDate.hasError('required') && endDate.touched" class="form-text text-danger"> پر
-                    کردن
-                    فیلد اجباری می باشد.</small>
-            </div>
+<!--            <div class="form-group">-->
+<!--                <label> تاریخ پایان </label>-->
+<!--                <input type="text" class="form-control rtl" [(ngModel)]="endDate_" [ngModelOptions]="{standalone: true}"-->
+<!--                    [dpDayPicker]="solardateConfig" theme="dp-material" [minLength]="10" [maxLength]="10" mode="daytime"-->
+<!--                    (onChange)="onDateChanged($event,'endDate')" />-->
+<!--                <small *ngIf="endDate.hasError('required') && endDate.touched" class="form-text text-danger"> پر-->
+<!--                    کردن-->
+<!--                    فیلد اجباری می باشد.</small>-->
+<!--            </div>-->
             <!-- end endDate-->
             <!-- start status -->
             <div class="form-group">
