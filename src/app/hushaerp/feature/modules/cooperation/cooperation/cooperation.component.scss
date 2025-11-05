@@ -1,4 +1,4 @@
-@import "src/assets/style/variables";
+//@import "src/assets/style/variables";
 .uk-card {
   margin: auto;
   .card {
@@ -20,7 +20,7 @@
     cursor: default;
     .card-title {
       margin: 10px auto;
-      color: $button-color;
+      color: #68D9F2;
       font-size: 1.2rem;
       font-weight: 500;
       color: black;
@@ -28,7 +28,7 @@
     }
     .discript {
       margin: 10px auto;
-      color: $main-color;
+      color: #656565;
       font-size: 1rem;
       font-weight: 400;
       font-size: 13px;

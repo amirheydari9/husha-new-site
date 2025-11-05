@@ -1,4 +1,4 @@
-@import "src/assets/style/_variables";
+//@import "src/assets/style/_variables";
 
 .button-select {
   border: 2px solid transparent;
@@ -10,7 +10,7 @@
   &.active-button {
     //background: rgba($button-color , .1);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 3px 6px rgba(0, 0, 0, 0.15);
-    border-color: $main-color;
+    border-color: #656565;
   }
 }
 
@@ -25,7 +25,7 @@
     //width: 180px;
     white-space: pre;
     //height: 30px;
-    background: $main-color;
+    background: #656565;
     font-size: 0.9rem;
     padding: 3px 10px;
     text-align: center;
@@ -45,7 +45,7 @@
       margin-left: -5px;
       border-width: 5px;
       border-style: solid;
-      border-color: transparent $main-color $main-color transparent;
+      border-color: transparent #656565 #656565 transparent;
     }
   }
 

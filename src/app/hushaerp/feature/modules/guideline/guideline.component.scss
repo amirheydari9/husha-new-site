@@ -1,10 +1,9 @@
 // @import "src/main/webapp/content/assets/style/variables";
-@import "src/assets/style/_variables.scss";
 .blog-property {
   cursor: pointer;
   transition: all 0.5s;
   i {
-    color: $yellow;
+    color: #ffc107;
   }
 }
 .img-container {
