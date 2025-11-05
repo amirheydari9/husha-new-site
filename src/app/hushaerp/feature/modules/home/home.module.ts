@@ -3,10 +3,10 @@ import {CommonModule} from '@angular/common';
 import {HomeRoutingModule} from './home-routing.module';
 import {HomeComponent} from './home/home.component';
 import {HomeMainComponent} from './home-main/home-main.component';
-import {NgxUsefulSwiperModule} from 'ngx-useful-swiper';
 import {TranslateModule} from '@ngx-translate/core';
 import {ClientSharedModule} from '../../../../shared/shared.module';
 import {BackgroundModule} from '../../../../background/background.module';
+// import {NgxUsefulSwiperModule} from 'ngx-useful-swiper';
 
 
 @NgModule({
@@ -14,7 +14,7 @@ import {BackgroundModule} from '../../../../background/background.module';
   imports: [
     CommonModule,
     HomeRoutingModule,
-    NgxUsefulSwiperModule,
+    // NgxUsefulSwiperModule,
     TranslateModule,
     ClientSharedModule,
     BackgroundModule

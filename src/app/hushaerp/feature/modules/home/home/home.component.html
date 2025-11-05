@@ -10,16 +10,16 @@
       <div class="col-md-10 mx-auto">
         <div class="space-30 d-none d-md-block"></div>
         <div class="space-10"></div>
-        <swiper [config]="configAdverb">
-          <div class="swiper-wrapper swiper-adverb-height">
-            <div
-              class="swiper-slide adverb-style"
-              *ngFor="let adverb of adverbCards"
-            >
-              {{ adverb.title }}
-            </div>
-          </div>
-        </swiper>
+<!--        <swiper [config]="configAdverb">-->
+<!--          <div class="swiper-wrapper swiper-adverb-height">-->
+<!--            <div-->
+<!--              class="swiper-slide adverb-style"-->
+<!--              *ngFor="let adverb of adverbCards"-->
+<!--            >-->
+<!--              {{ adverb.title }}-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </swiper>-->
         <div class="space-100 d-none d-md-block"></div>
         <div class="d-flex justify-content-center">
           <div
@@ -113,41 +113,41 @@
       {{ "modules.home.serviceTitle" | translate }}
     </span>
     <div class="space-100"></div>
-    <swiper [config]="config">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide" *ngFor="let product of dataProducts">
-          <div class="space-50"></div>
-          <div class="home-cart cursor-pointer" (click)="open(product.id)">
-            <div class="img-container">
-              <img [src]="product.logo" alt="hushaerp" />
-            </div>
-            <div
-              class="text-container p-3"
-              [ngClass]="rightDir ? 'text-right' : 'text-left'"
-            >
-              <h2
-                class="name-card my-3"
-                style="
-                  width: 100%;
-                  white-space: nowrap;
-                  text-align: center;
-                  text-overflow: ellipsis;
-                  overflow: hidden;
-                "
-              >
-                {{ product.title }}
-              </h2>
-            </div>
-            <div class="text-center mb-3 px-2-custom">
-              <button class="product-border">
-                {{ "modules.home.swiperButton" | translate }}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="space-100"></div>
-    </swiper>
+<!--    <swiper [config]="config">-->
+<!--      <div class="swiper-wrapper">-->
+<!--        <div class="swiper-slide" *ngFor="let product of dataProducts">-->
+<!--          <div class="space-50"></div>-->
+<!--          <div class="home-cart cursor-pointer" (click)="open(product.id)">-->
+<!--            <div class="img-container">-->
+<!--              <img [src]="product.logo" alt="hushaerp" />-->
+<!--            </div>-->
+<!--            <div-->
+<!--              class="text-container p-3"-->
+<!--              [ngClass]="rightDir ? 'text-right' : 'text-left'"-->
+<!--            >-->
+<!--              <h2-->
+<!--                class="name-card my-3"-->
+<!--                style="-->
+<!--                  width: 100%;-->
+<!--                  white-space: nowrap;-->
+<!--                  text-align: center;-->
+<!--                  text-overflow: ellipsis;-->
+<!--                  overflow: hidden;-->
+<!--                "-->
+<!--              >-->
+<!--                {{ product.title }}-->
+<!--              </h2>-->
+<!--            </div>-->
+<!--            <div class="text-center mb-3 px-2-custom">-->
+<!--              <button class="product-border">-->
+<!--                {{ "modules.home.swiperButton" | translate }}-->
+<!--              </button>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--      <div class="space-100"></div>-->
+<!--    </swiper>-->
   </div>
 </section>
 <section>
@@ -186,82 +186,82 @@
   <span class="label btn px-3-custom">
     {{ "modules.home.blogTitle" | translate }}
   </span>
-  <swiper [config]="configNews">
-    <div class="swiper-wrapper">
-      <div
-        class="swiper-slide"
-        *ngFor="let blog of dataBlogs"
-        style="min-height: 410px; min-width: 265px"
-      >
-        <div class="space-100"></div>
-        <div
-          class="blog-cart"
-          [ngClass]="rightDir ? 'text-right' : 'text-left'"
-        >
-          <div
-            style="
-              border-radius: 25px;
-              position: absolute;
-              bottom: 0;
-              left: 0;
-              width: 100%;
-              height: 60%;
-              background: linear-gradient(
-                180deg,
-                rgba(196, 196, 196, 0) 14.92%,
-                rgba(19, 183, 253, 0.7) 70.52%
-              );
-            "
-          ></div>
-          <div class="img-blog-container" style="border-radius: 25px">
-            <img [src]="blog.image" alt="blog" />
-          </div>
-          <div class="blog-text-container">
-            <h2 class="blog-title">{{ blog.title }}</h2>
-            <p class="blog-description mx-1">
-              {{ blog.summary | slice : 0 : 150 }}...
-            </p>
-            <div style="width: 100%; display: flex">
-              <div
-                class="bd-highlight category-cart d-flex flex-row"
-                *ngIf="blog.service"
-                style="color: white"
-              >
-                <i
-                  class="fas fa-calendar-alt mx-1"
-                  [ngClass]="rightDir ? 'ml-1' : 'mr-1'"
-                ></i>
-                {{ blog.createDate | jalali }}
-              </div>
-              <div
-                class="bd-highlight category-cart"
-                *ngIf="blog.service"
-                style="color: white; margin: 0 10px"
-              >
-                <i
-                  class="fas fa-tags"
-                  [ngClass]="rightDir ? 'ml-1' : 'mr-1'"
-                ></i>
-                {{ blog.service.title }}
-              </div>
-            </div>
-            <div
-              style="
-                width: 100%;
-                justify-content: center;
-                color: white;
-                cursor: pointer;
-              "
-            >
-              <div (click)="goToBlog(blog.id)" class="blog-button">
-                {{ "modules.home.blogButton" | translate }}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="space-100"></div>
-    <!-- Add Pagination -->
-  </swiper>
+<!--  <swiper [config]="configNews">-->
+<!--    <div class="swiper-wrapper">-->
+<!--      <div-->
+<!--        class="swiper-slide"-->
+<!--        *ngFor="let blog of dataBlogs"-->
+<!--        style="min-height: 410px; min-width: 265px"-->
+<!--      >-->
+<!--        <div class="space-100"></div>-->
+<!--        <div-->
+<!--          class="blog-cart"-->
+<!--          [ngClass]="rightDir ? 'text-right' : 'text-left'"-->
+<!--        >-->
+<!--          <div-->
+<!--            style="-->
+<!--              border-radius: 25px;-->
+<!--              position: absolute;-->
+<!--              bottom: 0;-->
+<!--              left: 0;-->
+<!--              width: 100%;-->
+<!--              height: 60%;-->
+<!--              background: linear-gradient(-->
+<!--                180deg,-->
+<!--                rgba(196, 196, 196, 0) 14.92%,-->
+<!--                rgba(19, 183, 253, 0.7) 70.52%-->
+<!--              );-->
+<!--            "-->
+<!--          ></div>-->
+<!--          <div class="img-blog-container" style="border-radius: 25px">-->
+<!--            <img [src]="blog.image" alt="blog" />-->
+<!--          </div>-->
+<!--          <div class="blog-text-container">-->
+<!--            <h2 class="blog-title">{{ blog.title }}</h2>-->
+<!--            <p class="blog-description mx-1">-->
+<!--              {{ blog.summary | slice : 0 : 150 }}...-->
+<!--            </p>-->
+<!--            <div style="width: 100%; display: flex">-->
+<!--              <div-->
+<!--                class="bd-highlight category-cart d-flex flex-row"-->
+<!--                *ngIf="blog.service"-->
+<!--                style="color: white"-->
+<!--              >-->
+<!--                <i-->
+<!--                  class="fas fa-calendar-alt mx-1"-->
+<!--                  [ngClass]="rightDir ? 'ml-1' : 'mr-1'"-->
+<!--                ></i>-->
+<!--                {{ blog.createDate | jalali }}-->
+<!--              </div>-->
+<!--              <div-->
+<!--                class="bd-highlight category-cart"-->
+<!--                *ngIf="blog.service"-->
+<!--                style="color: white; margin: 0 10px"-->
+<!--              >-->
+<!--                <i-->
+<!--                  class="fas fa-tags"-->
+<!--                  [ngClass]="rightDir ? 'ml-1' : 'mr-1'"-->
+<!--                ></i>-->
+<!--                {{ blog.service.title }}-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div-->
+<!--              style="-->
+<!--                width: 100%;-->
+<!--                justify-content: center;-->
+<!--                color: white;-->
+<!--                cursor: pointer;-->
+<!--              "-->
+<!--            >-->
+<!--              <div (click)="goToBlog(blog.id)" class="blog-button">-->
+<!--                {{ "modules.home.blogButton" | translate }}-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--    <div class="space-100"></div>-->
+<!--    &lt;!&ndash; Add Pagination &ndash;&gt;-->
+<!--  </swiper>-->
 </section>

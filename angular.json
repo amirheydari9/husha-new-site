@@ -43,12 +43,11 @@
               "src/assets/style/WebFonts/css/fontiran.css",
               "./node_modules/bootstrap/dist/css/bootstrap.min.css",
               "./node_modules/animate.css/animate.min.css",
-              "./node_modules/swiper/css/swiper.css",
               "./node_modules/ngx-toastr/toastr.css",
               "./node_modules/@sweetalert2/theme-bootstrap-4/bootstrap-4.scss",
-              "./node_modules/swiper/css/swiper.min.css",
               "./node_modules/sweetalert2/dist/sweetalert2.min.css",
-              "./node_modules/aos/dist/aos.css"
+              "./node_modules/aos/dist/aos.css",
+              "./node_modules/swiper/swiper-bundle.css"
             ],
             "scripts": [
               "./node_modules/jquery/dist/jquery.min.js",
