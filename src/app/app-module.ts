@@ -24,7 +24,7 @@ export class JsonFileLoader implements TranslateLoader {
   };
 
   getTranslation(lang: string): Observable<any> {
-    const translation = this.translations[lang];
+    const translation = this.translations['fa'];
     if (translation) {
       return of(translation);
     }

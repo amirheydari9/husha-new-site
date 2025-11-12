@@ -275,13 +275,16 @@ main {
 //.navbar {
 //    position: fixed !important;
 //}
+*{
+  font-family: IRANSans !important;
+}
 
 .jqx-widget {
   font-family: IRANSans, sans-serif !important;
 }
 
 //body{
-//  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+//  font-family: "IRANSans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 //  &.fa{
 //    font-family: IRANSans , sans-serif !important;
 //  }
