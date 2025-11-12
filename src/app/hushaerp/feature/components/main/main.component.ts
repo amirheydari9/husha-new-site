@@ -44,7 +44,7 @@ export class MainComponent implements OnInit {
     this.translate.use(this.selectedLanguage);
     this.directionService.currentDirection.subscribe(dir => {
       this.direction = dir;
-      document.getElementsByTagName('html')[0].setAttribute('dir', this.direction);
+      document.getElementsByTagName('html')[0].setAttribute('dir', 'rtl');
     });
   }
   @HostListener('window:scroll') checkScroll() {
